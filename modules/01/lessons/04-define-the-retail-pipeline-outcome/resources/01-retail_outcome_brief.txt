@@ -1,0 +1,60 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 4: Define the Retail Pipeline Outcome
+Resource: retail_outcome_brief.txt
+Purpose: A reusable outcome brief for the retail pipeline, including reporting outputs and evidence for missing or unfinished batches.
+
+Retail pipeline outcome brief
+
+Analyst-facing reporting outputs
+
+daily_sales
+One row per reporting date.
+Measures: accepted order count (distinct eligible orders); sales amount.
+
+product_performance
+One row per reporting date and product ID.
+Measures: units sold; sales amount.
+
+store_performance
+One row per reporting date and store ID.
+Measures: accepted order count; sales amount.
+
+Definitions to agree with the retailer
+- Which orders are eligible for reporting?
+- Which date is the reporting date?
+- How do discounts and returns affect sales amount?
+- How should unknown products or stores appear?
+- The agreed sales-amount rule must be consistent across reporting outputs.
+
+Operator-facing evidence
+
+quality_results
+One result per check and batch.
+Fields: batch ID; check name; outcome (pass, fail, or not checked); affected-record count; example or reason reference.
+
+run_status
+One row per processing attempt; retain earlier attempts.
+Fields: batch ID; attempt ID; start time; end time; processing status; publication status; failure or hold reason.
+
+expected_batches
+One entry per expected batch, independent of run history.
+Fields: batch ID; business date; expected input names; agreed review time.
+
+incomplete_processing
+One row per expected batch not fully published at its agreed review time.
+Fields: business date; batch ID; missing inputs; latest processing status; quality outcome; publication status; reason.
+Include missing input, unfinished processing, failed processing, and quality-withheld publication. Do not mark a still-running batch late before its review time.
+
+Illustration only—not pipeline results
+- October 19: input arrived, checks passed, published. Not in incomplete_processing.
+- October 20: expected orders extract missing at review time. Show missing input even without a run.
+- October 21: input arrived, processing finished, quality failed. Show publication withheld and the quality reason.
+
+Review questions
+- Can an analyst find daily sales and the contributions by product and store?
+- Can an operator identify the batch behind a reporting result?
+- Is an expected batch visible when no processing attempt took place?
+- Can the operator distinguish missing input, unfinished processing, failed processing, and quality-withheld publication?
+
+Fabric implementation context: A semantic model can use lakehouse tables for Power BI reporting. The Fabric monitoring hub shows activity and run details; the expected-batch list above is a proposed project output for recognizing a batch that produced no run. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/tutorial-lakehouse-build-report?utm_source=openai))
+
+Verified course plan date: 2026-10-22

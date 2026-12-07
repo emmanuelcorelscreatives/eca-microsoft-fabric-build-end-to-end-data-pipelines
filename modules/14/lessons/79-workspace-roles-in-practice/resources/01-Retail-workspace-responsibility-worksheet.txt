@@ -1,0 +1,24 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 79: Workspace Roles in Practice
+Resource: Retail workspace responsibility worksheet
+Purpose: Map approved people or groups to development and reporting workspace roles before changing access.
+
+Complete one row per person or group per workspace.
+
+Workspace: __________ | Person or approved group: __________ | Required actions: __________ | Proposed role: __________ | Why this role covers the actions: __________ | Who approved it: __________
+
+Task-to-role guide:
+- Inspect workspace items and pipeline execution output without changing or running the pipeline: Viewer.
+- Build or change retail items, or execute or cancel pipeline runs: Contributor.
+- Do Contributor work and add approved Members, Contributors, or Viewers to the workspace: Member.
+- Maintain workspace access, assign Admins, or administer the workspace itself: Admin.
+
+Review before applying:
+[ ] Name the specific development or reporting workspace.
+[ ] Confirm that the recipient is the intended person or group.
+[ ] Check whether another group assignment gives the recipient a higher role in that workspace.
+[ ] Confirm the role’s reach across workspace items is acceptable for the assigned task.
+[ ] Record approval, then review the resulting entry in Manage access.
+
+Role capabilities and group-permission behavior: ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces)) Workspace access steps: ([learn.microsoft.com](https://learn.microsoft.com/fabric/fundamentals/give-access-workspaces?wt.mc_id=AZ-MVP-5003447))
+
+Verified course plan date: 2026-10-22

@@ -1,0 +1,50 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 55: On-Demand and Scheduled Runs
+Resource: Retail Pipeline Schedule Decision Worksheet
+Purpose: Document the difference between an approved manual run and the routine daily schedule, including the business time zone and service window.
+
+RETAIL PIPELINE SCHEDULE DECISION
+
+Pipeline: retail daily pipeline
+Schedule owner: Data Operations
+
+ON-DEMAND EXECUTION
+Use when: A person must intentionally start an immediate development test or approved one-time run.
+Pre-run confirmation:
+[ ] Correct pipeline is open
+[ ] Intended batch is available
+[ ] Runtime values have been checked
+[ ] Operator is prepared to inspect the resulting run
+
+SCHEDULED EXECUTION
+Schedule type: Fixed
+Frequency: Daily
+Time of day: 06:00 AM
+Time zone: Eastern Time
+Start boundary: 10/23/2026
+End boundary: 01/31/2027
+Enabled after review: Yes / No
+
+SERVICE WINDOW
+Input expected by: 05:45 AM Eastern Time
+Scheduled pipeline start: 06:00 AM Eastern Time
+Reporting data expected by: 07:00 AM Eastern Time
+
+Important distinction:
+The schedule end boundary is the final date on which the schedule remains active. It is not the daily reporting deadline and is not a timeout for an individual pipeline run.
+
+FINAL REVIEW
+[ ] Frequency matches the planned cadence
+[ ] Time of day matches the planned start
+[ ] Business time zone is recorded explicitly
+[ ] Start boundary is inside the authorized operating period
+[ ] End boundary is inside the authorized operating period
+[ ] Service window is documented separately
+[ ] Schedule owner is recorded
+[ ] Enabled state is intentional
+[ ] Temporary training schedule will be disabled when no longer needed
+
+Review date: 01/15/2027
+Reviewed by: ______________________________
+Notes: ____________________________________
+
+Verified course plan date: 2026-10-22

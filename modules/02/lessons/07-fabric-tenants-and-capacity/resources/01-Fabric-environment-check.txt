@@ -1,0 +1,22 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 7: Fabric Tenants and Capacity
+Resource: Fabric environment check
+Purpose: Record the authorized environment route before building the retail lab.
+
+Planned workspace: ______
+Signed-in organization or tenant: ______
+Authorized lab route confirmed by: ______
+Tenant home region, from Help > About > Your data is stored in: ______
+Workspace type: ______
+Assigned capacity name: ______
+Assigned capacity region: ______
+Capacity route: approved existing capacity / Fabric trial / confirm with environment owner
+Trial days remaining, if applicable: ______
+Approved location for the synthetic retail lab: ______
+Does this capacity support the planned Fabric items? yes / no / confirm
+Does the access window cover the lab? yes / no / confirm
+Decision: workable route / resolve a named constraint first
+Constraint and person to contact: ______
+
+Reference facts: The tenant home region shown in Fabric's About pane need not be the region of every workspace capacity. ([learn.microsoft.com](https://learn.microsoft.com/fabric/admin/find-fabric-home-region?utm_source=openai)) A per-user Power BI Pro license does not itself supply Fabric capacity; Fabric item creation requires an appropriate capacity route and tenant enablement. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/admin/fabric-switch?utm_source=openai)) Fabric trial status and remaining time can be checked from Account manager; the standard trial lasts 60 days, and trial eligibility depends on tenant and regional conditions. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-trial?utm_source=openai)) Fabric workload availability varies by region, and cross-region workspace reassignment is restricted for many Fabric item types. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/admin/region-availability?utm_source=openai))
+
+Verified course plan date: 2026-10-22

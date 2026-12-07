@@ -1,0 +1,12 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 52: Control Tables and Run Metadata
+Resource: Implementation references
+Purpose: Official documentation supporting the Fabric interface and table operations used in the lesson.
+
+Microsoft Learn documents attaching and pinning a notebook's default lakehouse, which determines Spark SQL table resolution. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-engineering/lakehouse-notebook-explore?utm_source=openai))
+Microsoft Learn documents the default dbo schema in schema-enabled lakehouses and resolution of an unqualified table name. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-engineering/lakehouse-schemas?utm_source=openai))
+Microsoft Learn documents notebook parameter cells and assigning their values from pipeline Notebook activities. ([learn.microsoft.com](https://learn.microsoft.com/en-gb/fabric/data-engineering/author-execute-notebook?utm_source=openai))
+Microsoft Learn documents Notebook activity Settings, Base parameters, and selection of an existing notebook. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/notebook-activity?utm_source=openai))
+Microsoft Learn documents writing and appending Delta tables from Fabric Spark notebooks. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data?utm_source=openai))
+Delta Lake's Python API documents updating a named Delta table with a matching condition and column values. ([docs.delta.io](https://docs.delta.io/api/latest/python/spark/?utm_source=openai))
+
+Verified course plan date: 2026-10-22

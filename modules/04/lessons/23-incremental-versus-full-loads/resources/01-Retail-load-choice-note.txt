@@ -1,0 +1,14 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 23: Incremental Versus Full Loads
+Resource: Retail load-choice note
+Purpose: Copyable decision record for the demonstrated full-load baseline.
+
+Source scope: all supplied retail order files, identified by batch path.
+Baseline: read the complete supplied set before treating reporting as complete.
+Repeated run: keep landed source files identifiable; do not append the same batch twice to trusted outputs.
+Consider a watermark when the source has a reliable value that advances for every relevant insert or update.
+Consider file-arrival selection when new files are frequent and file identity and arrival evidence are dependable.
+Change the baseline only after checking source growth and dependable change evidence.
+
+For your own project, replace “supplied retail order files” with the exact source set recorded in your inventory. Fabric’s Lakehouse explorer provides the Files area for inspecting landed folders. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-engineering/navigate-lakehouse-explorer)) Fabric distinguishes full copy from incremental copy, including subsequent copies of new or modified files. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/incremental-copy-job)) Its watermark example uses a last-modified value to identify later rows; a watermark-based copy does not detect source deletions. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-factory/tutorial-incremental-copy-data-warehouse-lakehouse)) Fabric also documents a file-copy pattern filtered by file modification time. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/tutorial-incremental-copy-files-last-modified-date))
+
+Verified course plan date: 2026-10-22

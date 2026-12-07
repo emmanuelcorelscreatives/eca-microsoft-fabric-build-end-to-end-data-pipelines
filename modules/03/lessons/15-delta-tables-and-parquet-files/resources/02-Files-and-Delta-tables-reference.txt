@@ -1,0 +1,7 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 15: Delta Tables and Parquet Files
+Resource: Files and Delta tables reference
+Purpose: A short reference for interpreting the demonstration.
+
+A lakehouse separates its Files area from its managed Delta tables in Tables. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview?WT.mc_id=DP-MVP-33518&utm_source=openai)) Delta tables combine Parquet data files with a transaction log. ([learn.microsoft.com](https://learn.microsoft.com/fabric/fundamentals/delta-lake-overview?trk=article-ssr-frontend-pulse_little-text-block&utm_source=openai)) DESCRIBE HISTORY shows committed operations and table versions; DESCRIBE DETAIL reports metadata including format and location. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/delta-lake-describe?utm_source=openai)) Reading an older table version requires both the relevant transaction history and its referenced data files to remain available. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/delta-lake-time-travel?utm_source=openai)) In the lakehouse explorer, a selected table’s File view shows its underlying storage; it is not the separate Files area. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-engineering/navigate-lakehouse-explorer?utm_source=openai))
+
+Verified course plan date: 2026-10-22

@@ -1,0 +1,10 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 21: Source Metadata and Batch Folders
+Resource: orders_2026-10-20.csv
+Purpose: Small synthetic orders extract to save with the stated filename and place in the example batch folder.
+
+order_id,order_date,product_id,quantity
+R1001,2026-10-20,P101,2
+R1002,2026-10-20,P205,1
+
+
+Verified course plan date: 2026-10-22

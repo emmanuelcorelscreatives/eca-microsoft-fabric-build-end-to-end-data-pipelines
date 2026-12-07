@@ -1,0 +1,22 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 67: Pipeline Run Details
+Resource: Pipeline run evidence worksheet
+Purpose: Record one saved execution without mixing run-level and activity-level evidence.
+
+Pipeline and workspace: ______
+Pipeline run ID: ______
+Retail batch identifier, as shown in a run input: ______
+Start / end / pipeline duration: ______
+Overall run status: ______
+Run kind and submitter, if displayed: ______
+Invocation detail from Advanced details: ______
+Last completed activity and its status: ______
+Failed or stopped activity and its status: ______
+Relevant activity input: ______
+Relevant activity output, with field names and units: ______
+Error message or code, copied as displayed: ______
+Gold publication activity status, as displayed: ______
+Facts the run does not establish: ______
+
+Use the saved run ID to reopen the exact execution; Fabric provides run history and run details for this purpose. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/monitoring-hub-pipeline-runs)) The new Monitoring hub's Advanced details can show what invoked a job run. ([learn.microsoft.com](https://learn.microsoft.com/fabric/admin/monitoring-hub-jobs?utm_source=openai)) The legacy activity-run view provides input and output links and activity performance details. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/monitoring-hub-pipeline-runs)) Copy activity output fields vary by scenario, and parsed row metrics do not apply to every file copy. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/monitor-copy-activity))
+
+Verified course plan date: 2026-10-22

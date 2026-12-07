@@ -1,0 +1,3 @@
+order_line_id,order_id,product_id,store_id,order_date,quantity,unit_price,status
+OL6601,O6601,P01,S01,2026-10-20,2,12.50,COMPLETE
+OL6602,O6602,P01,S01,2026-10-20,-2,12.50,COMPLETE

@@ -1,0 +1,67 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 82: OneLake Security and Sensitivity
+Resource: OneLake data-boundary record
+Purpose: A reusable record that keeps intended restrictions separate from configured controls and validation evidence.
+
+Copy this template for each lakehouse. Replace example names with the names of objects that exist in your solution.
+
+Item: [lakehouse name]
+Owner: [name or team]
+Status: intended boundary; access not yet validated
+Access routes to review: [lakehouse] [SQL analytics endpoint, if used] [semantic model, if used]
+
+For EACH boundary, record:
+Object: [exact existing folder path or table name]
+Type: [folder | whole table | table rows | table columns]
+Sensitivity and reason: [what needs protection and why]
+Audience: [identity or group that should receive access]
+Intended restriction: [allowed folder/table, allowed rows, or allowed columns]
+Proposed control: [specific available control, subject to route review]
+Other grants to review: [including DefaultReader and workspace roles where relevant]
+Configured control: [pending | exact configuration and owner]
+Validation evidence: [pending | audience, route, permitted result, restricted result, evidence location]
+If control is unavailable in this lab: [specific control and implementation not established]
+
+ILLUSTRATIVE ENTRIES — NOT CONFIGURED
+
+Object: Files/bronze/orders
+Type: folder
+Sensitivity and reason: sensitive raw order data
+Audience: approved engineering and operations identities
+Intended restriction: no other readers
+Proposed control: selected-data OneLake security role
+Configured control: pending
+Validation evidence: pending
+
+Object: silver_order_lines
+Type: whole table
+Sensitivity and reason: validated order-line detail
+Audience: reporting consumer
+Intended restriction: no direct table access unless separately approved
+Proposed control: exclude table from that audience's grant
+Configured control: pending
+Validation evidence: pending
+
+Object: silver_order_lines
+Type: table rows
+Audience: store-scoped reviewer
+Intended restriction: rows with StoreId S01 only
+Proposed control: OneLake row security in a Read role, if table and route support it
+Configured control: pending
+Validation evidence: pending
+
+Object: silver_order_lines
+Type: table columns
+Audience: store-scoped reviewer
+Intended restriction: CustomerEmail hidden; OrderLineId allowed, if those columns exist
+Proposed control: OneLake column security in a Read role, if table and route support it
+Configured control: pending
+Validation evidence: pending
+
+Route review: SQL analytics endpoint access mode [pending]; semantic model mode and access design [pending, if used].
+Sensitivity note: contains customer contact information where CustomerEmail is present.
+Approved item sensitivity label: [organization-approved label, if applicable]
+Label approver: [name or team]
+
+Documentation basis: Microsoft documents selected table and folder grants, Read-only roles with row and column restrictions, and the need to review DefaultReader and broader grants. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/onelake/security/create-manage-roles)) Microsoft documents route-specific enforcement for secured data, including the SQL analytics endpoint's user identity access mode. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/onelake/security/read-secured-data)) Fabric item sensitivity labels have their own prerequisites and application process. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/fundamentals/apply-sensitivity-labels))
+
+Verified course plan date: 2026-10-22

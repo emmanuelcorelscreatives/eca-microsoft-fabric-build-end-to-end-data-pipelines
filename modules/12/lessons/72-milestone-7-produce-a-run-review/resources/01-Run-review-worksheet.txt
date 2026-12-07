@@ -1,0 +1,55 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 72: Milestone 7: Produce a Run Review
+Resource: Run review worksheet
+Purpose: A fillable handoff record for comparing one successful and one failed retail pipeline run.
+
+Save a copy as run_review.txt. Fill from observed run and data records; write 'not recorded' for missing evidence, never an assumed zero.
+
+Review time and time zone:
+Workspace:
+Pipeline:
+Reviewer:
+Service window and follow-up deadline:
+
+SUCCESSFUL RUN
+Batch ID:
+Run ID:
+Start time and time zone:
+Trigger or run kind, if shown:
+Landing outcome and evidence:
+Validation outcome and evidence:
+Quality outcome and evidence:
+Publication outcome and evidence:
+Verified reporting refresh marker:
+
+FAILED RUN
+Batch ID:
+Run ID:
+Start time and time zone:
+Trigger or run kind, if shown:
+Completed prerequisite activities:
+First failing or blocking stage:
+Exact activity name, status, and time:
+Error excerpt or reference, with sensitive values removed:
+Activities not run:
+Control-record status and reference:
+Quality-result status and reference:
+Destination state: verified / not verified; evidence:
+
+COMPARISON AND HANDOFF
+Observed difference between runs:
+Affected reporting tables and reports; state each item's verified or possible impact:
+Last trusted reporting batch and evidence:
+Dashboard freshness versus service window:
+Verified facts:
+Open questions or possible explanations:
+Monitoring decision and reason:
+Owner:
+Proposed next check and the decision it supports:
+Escalation condition and follow-up time:
+Evidence references sufficient to reopen both runs:
+
+Separate 60-minute practice: 15 minutes to locate both runs; 15 minutes to check control, quality, and reporting records; 20 minutes to write the review; 10 minutes to read it against the dashboard. Do not repair or rerun the failed batch during this exercise.
+
+Interface references: Microsoft documents pipeline activity details, inputs, outputs, and run history ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/monitoring-hub-pipeline-runs?utm_source=openai)); Dataflow Gen2 refresh details ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-monitor?utm_source=openai)); possible destination writes during an unsuccessful refresh ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/dataflow-gen2-refresh?utm_source=openai)); and downstream item impact analysis ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/governance/impact-analysis?utm_source=openai)).
+
+Verified course plan date: 2026-10-22

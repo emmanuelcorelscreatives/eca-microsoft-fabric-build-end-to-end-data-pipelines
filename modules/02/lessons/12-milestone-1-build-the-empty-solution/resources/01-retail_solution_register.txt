@@ -1,0 +1,43 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 12: Milestone 1: Build the Empty Solution
+Resource: retail_solution_register.txt
+Purpose: Editable starting register for the workspace, proposed items, confirmed access, and lifecycle.
+
+WORKSPACE
+workspace_name: [copy the actual Fabric workspace name]
+environment: Development
+purpose: Training development workspace for the retail orders pipeline; synthetic lab data, not a production reporting source
+workspace_status: PENDING — change to CREATED after checking the workspace page and settings
+capacity_route: [copy the assigned Fabric capacity or trial route]
+workspace_contact: [copy the contact shown in Workspace settings]
+checked_on: [date you checked the workspace]
+observed_item_list: [list actual items, or write none observed]
+
+ACCESS AND OWNERSHIP
+principal | workspace_role | assignment_status | responsibility
+[actual creator account or group] | Admin | CONFIRMED after checking Manage access | workspace settings and access
+[pending approval] | Contributor | PROPOSED | build project items if approved
+[pending approval] | Viewer | PROPOSED | inspect workspace content if approved
+routine_decision_owner: [approved person or team]
+cleanup_owner: [approved person or team]
+
+ITEMS
+item_name | item_type | purpose | environment | intended_owner | status | expected_creation | retirement
+RetailOrders_Lakehouse | Lakehouse | retail project storage | Development | [approved owner] | PLANNED | later project build | with training solution unless owner decides otherwise
+RetailOrders_ValidatedOrders | Dataflow Gen2 | validated orders transformation | Development | [approved owner] | PLANNED | later project build | with training solution unless owner decides otherwise
+RetailOrders_DailyLoad | Data pipeline | daily run orchestration | Development | [approved owner] | PLANNED | later project build | with training solution unless owner decides otherwise
+RetailOrders_Operations | Report | operations run review | Development | [approved owner] | PLANNED | later project build | with training solution unless owner decides otherwise
+
+LIFECYCLE
+retain_until: [training project handover or agreed milestone]
+capacity_review_owner: [approved person or team]
+teardown_owner: [approved person or team]
+teardown_decision: arrange after final handover; do not set an unagreed deletion date
+
+FINAL COMPARISON
+[ ] Workspace name and saved settings match this register.
+[ ] Capacity or trial route is copied from the workspace, not assumed.
+[ ] Confirmed access matches Manage access.
+[ ] Existing items match the observed item list.
+[ ] Future items remain marked PLANNED.
+
+Verified course plan date: 2026-10-22

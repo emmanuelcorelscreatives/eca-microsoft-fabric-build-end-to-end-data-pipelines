@@ -1,0 +1,5 @@
+line_id,order_id,product_id,quantity,unit_price
+L2001,O2001,P10,1,12.50
+L2002,O2001,P99,1,9.00
+L2003,O2002,P20,-2,8.00
+L2001,O2001,P10,1,12.50

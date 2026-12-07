@@ -1,0 +1,53 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 63: Business Rule Checks
+Resource: retail_business_rule_checks.txt
+Purpose: Three complete PySpark cells for reproducing the synthetic, record-level business-rule demonstration in a Microsoft Fabric notebook.
+
+CELL 1 — synthetic input
+from pyspark.sql import functions as F
+from pyspark.sql.window import Window
+
+cols = ["batch_id", "record_id", "order_id", "line_id", "product_id", "store_id", "order_date_raw", "quantity", "status"]
+rows = [
+    ("B-042", "R01", "O-100", "1", "P-10", "S-1", "2026-10-20", 2, "PAID"),
+    ("B-042", "R02", "O-101", "1", None, "S-1", "2026-10-20", 1, "PAID"),
+    ("B-042", "R03", "O-102", "1", "P-12", "S-1", "2026-02-30", 1, "PAID"),
+    ("B-042", "R04", "O-103", "1", "P-13", "S-2", "2026-10-20", -3, "PAID"),
+    ("B-042", "R05", "O-104", "1", "P-14", "S-2", "2026-10-20", 1, "PAID"),
+    ("B-042", "R06", "O-104", "1", "P-14", "S-2", "2026-10-20", 1, "PAID"),
+    ("B-042", "R07", "O-107", "1", "P-17", "S-3", "2026-10-20", 1, "PAID_AND_CANCELLED"),
+    ("B-042", "R08", "O-108", "1", "P-18", "S-3", "2026-10-20", 2, "CANCELLED"),
+    ("B-042", "R09", "O-109", "1", "P-19", "", "2026-10-20", -1, "PLACED"),
+]
+raw = spark.createDataFrame(rows, cols)
+display(raw.orderBy("record_id"))
+
+CELL 2 — flag each original record
+def missing(name):
+    return F.col(name).isNull() | (F.trim(F.col(name)) == "")
+
+key = Window.partitionBy("batch_id", "order_id", "line_id")
+checked = (
+    raw
+    .withColumn("parsed_date", F.try_to_timestamp("order_date_raw", F.lit("yyyy-MM-dd")).cast("date"))
+    .withColumn("missing_key", missing("order_id") | missing("line_id") | missing("product_id") | missing("store_id"))
+    .withColumn("invalid_date", F.col("parsed_date").isNull())
+    .withColumn("negative_quantity", F.col("quantity") < 0)
+    .withColumn("duplicate_line", (F.count("*").over(key) > 1) & ~missing("order_id") & ~missing("line_id"))
+    .withColumn("impossible_status", F.col("status").isNull() | ~F.col("status").isin("PLACED", "PAID", "CANCELLED"))
+)
+display(checked.select("batch_id", "record_id", "missing_key", "invalid_date", "negative_quantity", "duplicate_line", "impossible_status").orderBy("record_id"))
+
+CELL 3 — keep one finding per affected record and rule
+flag_names = ["missing_key", "invalid_date", "negative_quantity", "duplicate_line", "impossible_status"]
+exceptions = (
+    checked.select(
+        "batch_id", "record_id",
+        F.explode(F.array(*[
+            F.when(F.col(name), F.lit(name)) for name in flag_names
+        ])).alias("rule_name")
+    )
+    .where(F.col("rule_name").isNotNull())
+)
+display(exceptions.orderBy("record_id", "rule_name"))
+
+Verified course plan date: 2026-10-22

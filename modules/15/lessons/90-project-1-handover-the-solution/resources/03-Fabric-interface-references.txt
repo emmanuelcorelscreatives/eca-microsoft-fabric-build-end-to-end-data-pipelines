@@ -1,0 +1,7 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 90: Project 1: Handover the Solution
+Resource: Fabric interface references
+Purpose: Official documentation for the Fabric views used in the walk-through.
+
+Microsoft documents the lakehouse explorer’s separate Files and Tables areas. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-engineering/navigate-lakehouse-explorer?utm_source=openai)) Pipeline run history provides run and activity details, including error and output inspection. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/monitoring-hub-pipeline-runs?utm_source=openai)) Dataflow Gen2 refresh history provides refresh status and activity details. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-factory/dataflows-gen2-monitor?utm_source=openai)) Workspace roles and their permissions are documented separately from the broader permission model. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces?utm_source=openai)) Pipeline schedules include frequency, time zone, start and end settings, and parameter values. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-runs?utm_source=openai)) Capacity pausing requires appropriate authority and can make content unavailable, so teardown needs an owner and an impact check. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/enterprise/pause-resume?utm_source=openai))
+
+Verified course plan date: 2026-10-22

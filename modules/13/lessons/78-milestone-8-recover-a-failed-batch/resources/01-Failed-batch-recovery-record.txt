@@ -1,0 +1,38 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 78: Milestone 8: Recover a Failed Batch
+Resource: Failed-batch recovery record
+Purpose: Keep the original failure, the recovery decision, and verification evidence together without replacing one attempt with another.
+
+Batch identifier: __________
+Expected source snapshot and batches: __________
+Declared daily-sales grain: __________
+
+FAILED ATTEMPT
+Run ID: __________
+Start time and time zone: __________
+Failed activity and observed error: __________
+Last successful activity: __________
+Activity inputs and outputs inspected: __________
+Destinations possibly written before failure: __________
+Observed state of each destination: __________
+
+SAFE-BOUNDARY DECISION
+Earliest activity that must run again: __________
+Why its inputs are sound: __________
+Write method for every activity that will repeat: __________
+Reason this rerun will not duplicate trusted rows: __________
+Other active run for this batch checked: __________
+Correction made and saved: __________
+
+CORRECTED ATTEMPT
+New run ID: __________
+Batch parameters used: __________
+Observed activity outcomes: __________
+Validated-source row count and amount: __________
+Reporting row count and amount: __________
+Duplicate-grain query result: __________
+Expected batches present: __________
+Quality checks passed: __________
+Closure decision and time: __________
+Keep both run IDs and their original outcomes.
+
+Verified course plan date: 2026-10-22

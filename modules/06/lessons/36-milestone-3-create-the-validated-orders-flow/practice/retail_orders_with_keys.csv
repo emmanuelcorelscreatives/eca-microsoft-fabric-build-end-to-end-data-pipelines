@@ -1,0 +1,8 @@
+source_line_key,order_id,line_id,product_id,store_id,order_date,quantity
+validation-sample:45223f1f23ad7ebdcecf5cf99c1964649c2af6f55ebf8ea6ab125d8fa0310656:1,O100,1,P10,S1,2026-10-20,2
+validation-sample:45223f1f23ad7ebdcecf5cf99c1964649c2af6f55ebf8ea6ab125d8fa0310656:2,O100,2,P20,S1,2026-10-20,1
+validation-sample:45223f1f23ad7ebdcecf5cf99c1964649c2af6f55ebf8ea6ab125d8fa0310656:3,O101,1,P10,S2,2026-10-20,3
+validation-sample:45223f1f23ad7ebdcecf5cf99c1964649c2af6f55ebf8ea6ab125d8fa0310656:4,O102,1,P30,S2,not-a-date,2
+validation-sample:45223f1f23ad7ebdcecf5cf99c1964649c2af6f55ebf8ea6ab125d8fa0310656:5,O103,1,P20,S1,2026-10-20,banana
+validation-sample:45223f1f23ad7ebdcecf5cf99c1964649c2af6f55ebf8ea6ab125d8fa0310656:6,O104,1,P30,S1,2026-10-20,-1
+validation-sample:45223f1f23ad7ebdcecf5cf99c1964649c2af6f55ebf8ea6ab125d8fa0310656:7,,1,P10,S1,2026-10-20,1

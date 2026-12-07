@@ -1,0 +1,4 @@
+line_id,order_id,product_id,quantity,unit_price
+L1001,O1001,P10,2,12.50
+L1002,O1001,P20,1,8.00
+L1003,O1002,P10,1,12.50

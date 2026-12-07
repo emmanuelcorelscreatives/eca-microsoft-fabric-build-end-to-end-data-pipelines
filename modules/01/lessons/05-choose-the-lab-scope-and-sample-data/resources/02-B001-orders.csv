@@ -1,0 +1,10 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 5: Choose the Lab Scope and Sample Data
+Resource: B001/orders.csv
+Purpose: Synthetic clean order headers; save the supplied text with the shown .csv filename.
+
+order_id,order_date,store_id,status
+O1001,2026-10-20,S01,Completed
+O1002,2026-10-20,S02,Completed
+
+
+Verified course plan date: 2026-10-22

@@ -1,0 +1,84 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 45: Keys, Nulls and Unknown Members
+Resource: Unknown-member notebook demonstration
+Purpose: Run the self-contained Python demonstration in a Fabric notebook with the intended lakehouse pinned as default. It writes only tables whose names start with demo_.
+
+from pyspark.sql import functions as F
+from pyspark.sql.types import DecimalType, IntegerType, StringType, StructField, StructType
+from decimal import Decimal
+
+order_schema = StructType([
+    StructField("batch_id", StringType()),
+    StructField("order_id", StringType()),
+    StructField("line_number", IntegerType()),
+    StructField("product_id", StringType()),
+    StructField("store_id", StringType()),
+    StructField("line_amount", DecimalType(10, 2))
+])
+orders = spark.createDataFrame([
+    ("BATCH_A", "O-101", 1, "P-10", "S-1", Decimal("25.00")),
+    ("BATCH_A", "O-102", 1, "P-99", "S-1", Decimal("40.00")),
+    ("BATCH_A", "O-103", 1, None, "S-9", Decimal("15.00"))
+], order_schema)
+
+products = spark.createDataFrame([
+    (-1, None, "Unknown product"),
+    (101, "P-10", "Example product")
+], ["product_key", "product_id", "product_name"])
+stores = spark.createDataFrame([
+    (-1, None, "Unknown store"),
+    (201, "S-1", "Example store")
+], ["store_key", "store_id", "store_name"])
+products.write.mode("overwrite").format("delta").saveAsTable("demo_dim_products")
+stores.write.mode("overwrite").format("delta").saveAsTable("demo_dim_stores")
+
+p = spark.table("demo_dim_products").alias("p")
+s = spark.table("demo_dim_stores").alias("s")
+o = orders.alias("o")
+joined = (
+    o.join(p, F.col("o.product_id") == F.col("p.product_id"), how="left")
+     .join(s, F.col("o.store_id") == F.col("s.store_id"), how="left")
+)
+tagged = joined.select(
+    F.col("o.batch_id").alias("batch_id"),
+    F.col("o.order_id").alias("order_id"),
+    F.col("o.line_number").alias("line_number"),
+    F.col("o.line_amount").alias("line_amount"),
+    F.col("o.product_id").alias("source_product_id"),
+    F.col("o.store_id").alias("source_store_id"),
+    F.coalesce(F.col("p.product_key"), F.lit(-1)).alias("product_key"),
+    F.coalesce(F.col("s.store_key"), F.lit(-1)).alias("store_key"),
+    F.when(F.col("o.product_id").isNull(), F.lit("SOURCE_KEY_NULL"))
+     .when(F.col("p.product_key").isNull(), F.lit("LOOKUP_MISS"))
+     .alias("product_issue"),
+    F.when(F.col("o.store_id").isNull(), F.lit("SOURCE_KEY_NULL"))
+     .when(F.col("s.store_key").isNull(), F.lit("LOOKUP_MISS"))
+     .alias("store_issue")
+)
+
+fact = tagged.select(
+    "batch_id", "order_id", "line_number",
+    "product_key", "store_key", "line_amount"
+)
+fact.write.mode("overwrite").format("delta").saveAsTable("demo_gold_order_lines")
+display(spark.table("demo_gold_order_lines").orderBy("order_id"))
+
+product_exceptions = tagged.select(
+    "batch_id", "order_id", "line_number",
+    F.lit("product").alias("reference_type"),
+    F.col("source_product_id").alias("source_key"),
+    F.col("product_issue").alias("reason")
+).where(F.col("reason").isNotNull())
+store_exceptions = tagged.select(
+    "batch_id", "order_id", "line_number",
+    F.lit("store").alias("reference_type"),
+    F.col("source_store_id").alias("source_key"),
+    F.col("store_issue").alias("reason")
+).where(F.col("reason").isNotNull())
+exceptions = product_exceptions.unionByName(store_exceptions)
+exceptions.write.mode("overwrite").format("delta").saveAsTable("demo_missing_reference_exceptions")
+display(spark.table("demo_missing_reference_exceptions").orderBy("order_id", "reference_type"))
+
+print("fact lines:", spark.table("demo_gold_order_lines").count())
+print("exception entries:", spark.table("demo_missing_reference_exceptions").count())
+
+Verified course plan date: 2026-10-22

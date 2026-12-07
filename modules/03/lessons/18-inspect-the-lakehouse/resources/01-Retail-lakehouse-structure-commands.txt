@@ -1,0 +1,23 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 18: Inspect the Lakehouse
+Resource: Retail lakehouse structure commands
+Purpose: Provide the exact repeatable setup and inspection commands for a PySpark notebook with the intended retail lakehouse set as default.
+
+Create folders:
+notebookutils.fs.mkdirs('Files/bronze/orders')
+notebookutils.fs.mkdirs('Files/bronze/products')
+notebookutils.fs.mkdirs('Files/bronze/stores')
+notebookutils.fs.mkdirs('Files/silver')
+notebookutils.fs.mkdirs('Files/gold')
+
+Create empty starter tables:
+spark.sql('CREATE TABLE IF NOT EXISTS bronze_batch_inventory (batch_id STRING, source_path STRING) USING DELTA')
+spark.sql('CREATE TABLE IF NOT EXISTS silver_order_lines (order_id STRING, line_id STRING) USING DELTA')
+spark.sql('CREATE TABLE IF NOT EXISTS gold_daily_sales (reporting_date DATE, store_id STRING) USING DELTA')
+
+Inspect registered tables and the location reported for one table:
+spark.sql('SHOW TABLES').show(truncate=False)
+spark.sql('DESCRIBE DETAIL gold_daily_sales').select('format', 'location').show(truncate=False)
+
+Run these only with the intended lakehouse attached as the notebook default. CREATE TABLE IF NOT EXISTS does not replace a table that already exists. Microsoft documentation: ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/notebookutils/notebookutils-file-system))
+
+Verified course plan date: 2026-10-22

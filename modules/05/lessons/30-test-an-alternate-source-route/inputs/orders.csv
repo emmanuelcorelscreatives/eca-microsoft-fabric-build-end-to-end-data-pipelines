@@ -1,0 +1,5 @@
+order_id,line_id,order_date,product_id,store_id,quantity,unit_price
+ALT1001,1,2026-10-20,P101,S01,2,12.50
+ALT1001,2,2026-10-20,P205,S01,1,8.00
+ALT1002,1,2026-10-20,P101,S02,3,12.50
+ALT1003,1,2026-10-20,P330,S02,1,24.00

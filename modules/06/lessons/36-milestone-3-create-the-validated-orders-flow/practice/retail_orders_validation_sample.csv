@@ -1,0 +1,8 @@
+order_id,line_id,product_id,store_id,order_date,quantity
+O100,1,P10,S1,2026-10-20,2
+O100,2,P20,S1,2026-10-20,1
+O101,1,P10,S2,2026-10-20,3
+O102,1,P30,S2,not-a-date,2
+O103,1,P20,S1,2026-10-20,banana
+O104,1,P30,S1,2026-10-20,-1
+,1,P10,S1,2026-10-20,1

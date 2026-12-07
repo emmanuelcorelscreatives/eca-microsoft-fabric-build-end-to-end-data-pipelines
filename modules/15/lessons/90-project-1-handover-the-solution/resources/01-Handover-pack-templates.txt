@@ -1,0 +1,40 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 90: Project 1: Handover the Solution
+Resource: Handover pack templates
+Purpose: Editable structure for the operator-facing submission.
+
+README.md
+Solution and approved workspace: [actual names and links]
+Submission route: [runnable Fabric items / clearly labeled approved evidence pack]
+Inventory: item | workspace | purpose | owner | link
+Inputs: [source, location, expected file and batch pattern]
+Parameters: [exact name, meaning, valid example, owner]
+Schedule: [active or on demand; frequency; time zone; start; end; change owner]
+Outputs: [validated, rejected, quality, control, and three gold locations]
+Related files: table-dictionary.csv; evidence-index.csv; access-matrix.csv; runbook.md
+Known limitations: [manual delivery, schema assumptions, late-arrival window]
+Service window and escalation: [actual commitment, owner, contact route]
+Capacity or trial route and cost review owner: [approved details]
+Retention and teardown: [approved retention location; schedule-stop owner; item-removal owner; authorization required]
+
+Table dictionary header:
+table,grain,key,reporting_date,source,measure_definition,rejection_treatment,last_published_batch
+
+Evidence index header:
+batch_id,case,expected_inputs,observed_inputs,outcome,pipeline_run_id,quality_reference,gold_published,recovery_run_id
+Required cases: complete; incomplete; failed_then_recovered. Record the original failure and recovery as separate run references.
+
+Access matrix header:
+principal,workspace_role,item_or_data_access,intended_access,observed_access,review_owner,action
+Record workspace roles separately from item sharing and data access. Do not include secrets.
+
+runbook.md
+1. Identify the batch, expected inputs, and observed inputs.
+2. Locate the pipeline run and activity outcomes.
+3. Locate the linked Dataflow Gen2 refresh, run-control row, and quality results.
+4. Apply the documented quality thresholds and publication decision.
+5. Follow the separate incomplete-input, defective-data, or failed-activity response.
+6. Obtain the required approval; use the documented safe rerun boundary.
+7. Verify batch status, trusted output counts, and absence of duplicate trusted rows.
+8. Record resolution and escalate if the service window is missed.
+
+Verified course plan date: 2026-10-22

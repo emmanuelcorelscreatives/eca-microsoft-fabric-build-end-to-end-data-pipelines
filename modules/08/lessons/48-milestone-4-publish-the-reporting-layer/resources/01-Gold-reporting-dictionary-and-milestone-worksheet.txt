@@ -1,0 +1,32 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 48: Milestone 4: Publish the Reporting Layer
+Resource: Gold reporting dictionary and milestone worksheet
+Purpose: Fill the three table definitions and retain observed silver-to-gold comparison evidence.
+
+Use the actual names and successful build record from your project. For the example grain, save the following as gold_dictionary.csv after replacing each empty refresh date with the date of the last successful build of all three gold tables and completing the notes from your existing build:
+
+table_name,grain,key_columns,refresh_date_utc,business_definition,silver_basis,notes
+gold_daily_sales,One reporting date,reporting_date,,Net sales amount is the sum of included validated order-line net amounts for the reporting date.,silver_order_lines,State the included date range and any exclusions.
+gold_product_performance,One reporting date and one product,reporting_date;product_id,,Net sales amount is the sum of included validated order-line net amounts for the reporting date and product.,silver_order_lines,State how unmatched products are treated.
+gold_store_performance,One reporting date and one store,reporting_date;store_id,,Net sales amount is the sum of included validated order-line net amounts for the reporting date and store.,silver_order_lines,State how unmatched stores are treated.
+
+Change a grain or key if your existing table differs. If a field contains a comma, surround that complete CSV field with double quotes. Before uploading, make sure each refresh_date_utc field contains the evidenced date in YYYY-MM-DD form.
+
+Milestone note to fill:
+Lakehouse: ____
+Gold tables, with schema names if applicable: ____ / ____ / ____
+Dictionary location under Files: ____
+Last successful build date, UTC: ____
+Batch or reporting range compared: ____
+Silver line count and net amount observed: ____ / ____
+Daily gold row count and net amount observed: ____ / ____
+Product gold row count and net amount observed: ____ / ____
+Store gold row count and net amount observed: ____ / ____
+Selected reporting date: ____
+Silver amount and daily gold amount for that date: ____ / ____
+Documented inclusions, exclusions, or explained differences: ____
+Endpoint query check for each gold table: ____
+Dictionary opened and three rows checked: ____
+
+Fabric’s Lakehouse explorer has separate Tables and Files areas; uploading the CSV to Files does not make it a Delta table in the SQL analytics endpoint. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-engineering/navigate-lakehouse-explorer?utm_source=openai))
+
+Verified course plan date: 2026-10-22

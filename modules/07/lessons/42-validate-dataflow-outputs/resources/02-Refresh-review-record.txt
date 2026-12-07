@@ -1,0 +1,29 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 42: Validate Dataflow Outputs
+Resource: Refresh review record
+Purpose: Keep the run and the inspected batch together so you can explain the silver result.
+
+Dataflow item: __________
+Lakehouse item: __________
+Batch identifier: __________
+Landed file path or batch folder: __________
+Run start time: __________
+Run status: __________
+Silver destination activity status: __________
+Destination update method previously selected: replace / append
+Source lines: __________
+Valid lines: __________
+Rejected lines: __________
+Enriched lines: __________
+Does source equal valid plus rejected under this reject design? __________
+Does enriched equal valid under this enrichment design? __________
+Unmatched product lines: __________
+Unmatched store lines: __________
+Valid line_amount sum: __________
+Enriched line_amount sum: __________
+Example rejection reason inspected: __________
+Difference to investigate and affected query or join: __________
+Conclusion for this batch, based on the checks above: __________
+
+In Fabric, open the dataflow's Recent runs to inspect a refresh, then open its Tables and Activities details. Activity statistics can report rows or bytes depending on the connector; use destination-table reads for the table counts recorded here. Replace and append have different effects on existing destination rows. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-factory/dataflows-gen2-monitor?utm_source=openai))
+
+Verified course plan date: 2026-10-22

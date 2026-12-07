@@ -1,0 +1,13 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 66: Milestone 6: Block an Invalid Batch
+Resource: Gold baseline and milestone practice
+Purpose: Capture evidence that the bad batch remains identifiable without changing trusted reporting.
+
+Before the run: record the latest version for each table with DESCRIBE HISTORY gold_daily_sales LIMIT 1; DESCRIBE HISTORY gold_product_performance LIMIT 1; DESCRIBE HISTORY gold_store_performance LIMIT 1. Record the last accepted batch from your existing control data. Keep other writers off these tables during the comparison.
+
+Run: use a fresh batch_id, save the pipeline, then run it. Record the actual activity state for CopyOrders, ValidateOrders, CheckQuality, If Condition, Fail, and PublishGold. Filter lesson66_quality_results to that batch and inspect POSITIVE_QUANTITY, BLOCKING, affected_count, sample_reference, and status. Repeat the three DESCRIBE HISTORY commands and compare versions. Check that the control data does not claim completed publication for the bad batch.
+
+Separate practice — 65 minutes total: 10 minutes prepare another bad batch and baseline; 15 minutes inspect parameters and dependencies; 20 minutes run and examine the quality record and branch; 10 minutes compare gold and control evidence; 10 minutes test a fresh batch identifier with no quality result and confirm that missing evidence cannot yield PASS. Restore the working setup afterward.
+
+If a prerequisite fails before CheckQuality writes a record, investigate that failure rather than treating it as a completed quality-gate test. If the quality record exists but gold changed, look for a publication bypass or another writer. Microsoft documents Fabric pipeline connections and conditional branches, notebook parameters and exit values, Fail activities, Lakehouse file paths, and read-only Delta history inspection. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-canvas-experience))
+
+Verified course plan date: 2026-10-22

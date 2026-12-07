@@ -1,0 +1,64 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 58: Late and Backfilled Data
+Resource: Late-order notebook cells
+Purpose: Provide the complete isolated Spark SQL example in execution order.
+
+In a Microsoft Fabric notebook with the training lakehouse pinned as default, put each numbered block in its own cell and execute in order. The first two cells reset only the lesson58 example tables.
+
+1.
+%%sql
+CREATE OR REPLACE TABLE lesson58_orders USING DELTA AS
+SELECT 'A100' AS order_id, 1 AS line_id, DATE '2026-10-18' AS order_date, 40 AS net_amount
+UNION ALL SELECT 'A101', 1, DATE '2026-10-18', 60
+UNION ALL SELECT 'A200', 1, DATE '2026-10-19', 30;
+
+2.
+%%sql
+CREATE OR REPLACE TABLE lesson58_daily_sales USING DELTA AS
+SELECT order_date, SUM(net_amount) AS net_sales
+FROM lesson58_orders
+GROUP BY order_date;
+
+3.
+%%sql
+CREATE OR REPLACE TEMP VIEW lesson58_late_input AS
+SELECT 'A101' AS order_id, 1 AS line_id, DATE '2026-10-18' AS order_date, 55 AS net_amount, DATE '2026-10-20' AS received_date
+UNION ALL SELECT 'A102', 1, DATE '2026-10-18', 20, DATE '2026-10-20';
+
+4. Inspect the input key before merging:
+%%sql
+SELECT order_id, line_id, COUNT(*) AS incoming_rows
+FROM lesson58_late_input
+GROUP BY order_id, line_id;
+Proceed only when every incoming_rows value is 1.
+
+5.
+%%sql
+MERGE INTO lesson58_orders AS t
+USING lesson58_late_input AS s
+ON t.order_id = s.order_id AND t.line_id = s.line_id
+WHEN MATCHED THEN UPDATE SET t.order_date = s.order_date, t.net_amount = s.net_amount
+WHEN NOT MATCHED THEN INSERT (order_id, line_id, order_date, net_amount)
+VALUES (s.order_id, s.line_id, s.order_date, s.net_amount);
+
+6.
+%%sql
+SELECT order_id, line_id, order_date, net_amount
+FROM lesson58_orders
+ORDER BY order_date, order_id, line_id;
+
+7.
+%%sql
+INSERT OVERWRITE lesson58_daily_sales
+SELECT order_date, SUM(net_amount) AS net_sales
+FROM lesson58_orders
+GROUP BY order_date;
+
+8.
+%%sql
+SELECT order_date, net_sales
+FROM lesson58_daily_sales
+ORDER BY order_date;
+
+The sample inputs imply daily totals of 115 for 2026-10-18 and 30 for 2026-10-19 after the change. Running cell 1 again resets the example; running only the merge again applies the same keyed values rather than adding another A102 row. Fabric notebook default-lakehouse behavior, Delta merge semantics, and table overwrite syntax are documented here. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-explore?utm_source=openai))
+
+Verified course plan date: 2026-10-22

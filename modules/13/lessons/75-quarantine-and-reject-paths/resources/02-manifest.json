@@ -1,0 +1,19 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 75: Quarantine and Reject Paths
+Resource: manifest.json
+Purpose: Evidence template for the demonstration batch. Save as manifest.json; update its status to QUARANTINED only after confirming the copy, and enter a real run identifier if one is available.
+
+{
+  "batch_id": "demo_incomplete_01",
+  "source_path": "Files/landing/orders/batch=demo_incomplete_01",
+  "quarantine_path": "Files/quarantine/orders/batch=demo_incomplete_01",
+  "expected_files": ["orders.csv", "stores.csv"],
+  "received_files": ["orders.csv"],
+  "missing_files": ["stores.csv"],
+  "reason": "Required stores.csv file is missing",
+  "status": "AWAITING_COPY_CONFIRMATION",
+  "pipeline_run_id": null,
+  "measured_row_counts": null
+}
+
+
+Verified course plan date: 2026-10-22

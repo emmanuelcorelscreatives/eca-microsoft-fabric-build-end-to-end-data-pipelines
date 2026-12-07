@@ -1,0 +1,29 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 83: Separate Raw and Curated Access
+Resource: Retail data access and test worksheet
+Purpose: Record the intended data grants and the actual analyst and operations access-test observations.
+
+Fill in actual workspace, lakehouse, identity, and table names before use.
+
+Workspace: ______  Lakehouse: ______  Test date: ______
+
+Persona | Item or workspace route | Needed data | Data not needed
+Engineer | Approved engineering workspace role | Working access for ingestion and repair | No additional broad grants to analyst identities
+Operations triage | Read-only item access plus OperationsTriageRead | Files/landing; Files/rejects; batch_control; quality_results, only where needed for triage | Unrelated tables and folders
+Analyst | Lakehouse item Read plus AnalystGoldRead | daily_sales; product_performance; store_performance | Files/landing; Files/rejects; batch_control; quality_results; validated order lines
+
+Configure and record:
+[ ] Analyst has item Read, not an elevated workspace role or an all-data sharing option.
+[ ] AnalystGoldRead uses Read and Selected data for the three reporting tables only.
+[ ] OperationsTriageRead uses Read and Selected data for approved landing, rejects, control, and quality locations.
+[ ] DefaultReader and other overlapping grants do not expand the analyst’s effective access.
+[ ] SQL analytics endpoint uses User's identity access mode for the OneLake-role-based SQL test.
+
+Record observations; do not prefill outcomes:
+Identity ______ | SELECT TOP (5) * FROM dbo.daily_sales; | observed ______ | expected: permitted.
+Identity ______ | Open Files/landing file | observed ______ | expected: file contents unavailable.
+Identity ______ | SELECT TOP (5) * FROM dbo.batch_control; | observed ______ | expected: denied.
+Operations identity ______ | Read approved triage locations | observed ______ | expected: permitted where granted.
+
+Microsoft documents that Admin, Member, and Contributor workspace roles have broad lakehouse data capabilities. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/workspace-roles-lakehouse?utm_source=openai)) Sharing an item with Read does not itself grant unrestricted underlying-data access. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/fundamentals/share-items?utm_source=openai)) OneLake security roles can grant Read over selected tables and folders, while overlapping roles combine their grants. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/onelake/security/data-access-control-model?utm_source=openai)) Check DefaultReader before relying on a restricted role. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/onelake/security/create-manage-roles?utm_source=openai)) The SQL analytics endpoint must use the signed-in user's identity for OneLake security roles to govern its table reads. ([learn.microsoft.com](https://learn.microsoft.com/en-sg/fabric/onelake/security/sql-analytics-endpoint-onelake-security))
+
+Verified course plan date: 2026-10-22

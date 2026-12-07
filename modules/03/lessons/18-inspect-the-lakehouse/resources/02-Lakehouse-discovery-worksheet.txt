@@ -1,0 +1,29 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 18: Inspect the Lakehouse
+Resource: Lakehouse discovery worksheet
+Purpose: Record a navigation-based check of planned folders and empty starter tables without assuming the demonstration's results.
+
+Workspace: ____________________
+Lakehouse: ____________________
+Notebook default lakehouse matches: Yes / No
+
+Find each planned folder from the lakehouse explorer:
+Files/bronze/orders — found: ____
+Files/bronze/products — found: ____
+Files/bronze/stores — found: ____
+Files/silver — found: ____
+Files/gold — found: ____
+
+Find each registered table under Tables; include dbo in your recorded route if it appears:
+bronze_batch_inventory — route: ____________________
+silver_order_lines — route: ____________________
+gold_daily_sales — route: ____________________
+
+SHOW TABLES checked against the intended lakehouse: ____
+Format and location inspected for gold_daily_sales: ____
+Gold table visible in the SQL analytics endpoint object list: ____
+Any mismatch between this structure and the approved project inventory: ____________________
+Action taken to resolve a mismatch: ____________________
+
+A Files folder and a registered table are separate discoveries. The endpoint's table metadata is synchronized from lakehouse Delta tables. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-engineering/navigate-lakehouse-explorer))
+
+Verified course plan date: 2026-10-22

@@ -1,0 +1,75 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 64: Schema and Freshness Checks
+Resource: schema_freshness_lab.txt
+Purpose: Runnable small-file notebook exercise with an expected-batches list and separate schema, deadline, and freshness checks.
+
+Use a Microsoft Fabric Notebook with its language set to Python and the lab lakehouse attached as the default. Run these three cells in order. The first cell overwrites only its dedicated practice files.
+
+CELL 1 — practice files
+from pathlib import Path
+
+root = Path("/lakehouse/default/Files/schema_freshness_demo")
+root.mkdir(parents=True, exist_ok=True)
+(root / "B100.csv").write_text("order_id,quantity\nO100,oops\n", encoding="utf-8")
+(root / "B101.csv").write_text("order_id,store_id,quantity\nO101,S01,2\n", encoding="utf-8")
+(root / "B103.csv").write_text("order_id,store_id,quantity\nO103,S01,3\n", encoding="utf-8")
+
+CELL 2 — expected batches and evaluation rules
+from datetime import datetime, timedelta
+
+required = {"order_id", "store_id", "quantity"}
+check_time = datetime.fromisoformat("2026-10-21T10:30:00+00:00")
+freshness_window = timedelta(hours=2)
+expected = [
+    {"batch": "B100", "file": "B100.csv", "deadline": "2026-10-21T10:00:00+00:00", "arrived": "2026-10-21T09:15:00+00:00"},
+    {"batch": "B101", "file": "B101.csv", "deadline": "2026-10-21T10:00:00+00:00", "arrived": "2026-10-21T10:20:00+00:00"},
+    {"batch": "B102", "file": "B102.csv", "deadline": "2026-10-21T10:00:00+00:00", "arrived": None},
+    {"batch": "B103", "file": "B103.csv", "deadline": "2026-10-21T10:00:00+00:00", "arrived": "2026-10-21T07:00:00+00:00"},
+]
+
+CELL 3 — check each expected batch
+import csv
+
+for batch in expected:
+    path = root / batch["file"]
+    deadline = datetime.fromisoformat(batch["deadline"])
+    issues = []
+
+    if not path.is_file():
+        issues.append("MISSING_FILE")
+        if check_time > deadline:
+            issues.append("OVERDUE_MISSING")
+        else:
+            issues.append("PENDING")
+    else:
+        with path.open(newline="", encoding="utf-8") as source:
+            reader = csv.DictReader(source)
+            observed = set(reader.fieldnames or [])
+            missing = required - observed
+            if missing:
+                issues.append("MISSING_COLUMNS: " + ", ".join(sorted(missing)))
+            if "quantity" in observed:
+                for line_number, record in enumerate(reader, start=2):
+                    value = record["quantity"]
+                    try:
+                        if value is None or not value.strip():
+                            raise ValueError("empty quantity")
+                        int(value)
+                    except (ValueError, TypeError):
+                        issues.append(f"UNEXPECTED_TYPE: quantity line {line_number} value {value!r}")
+
+        if batch["arrived"] is None:
+            issues.append("ARRIVAL_UNKNOWN")
+        else:
+            arrived = datetime.fromisoformat(batch["arrived"])
+            if arrived > deadline:
+                issues.append("LATE_FILE")
+            if arrived > check_time:
+                issues.append("FUTURE_ARRIVAL")
+            elif check_time - arrived > freshness_window:
+                issues.append("STALE_BATCH")
+
+    print(batch["batch"], batch["file"], "; ".join(issues) if issues else "PASS")
+
+The manifest arrival values are practice records, not timestamps read from the files. Fabric documents how a Python notebook accesses its default lakehouse through the mounted path. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data?utm_source=openai)) Fabric documents creating notebooks in a workspace and attaching a default lakehouse. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/how-to-use-notebook?utm_source=openai)) Its file utilities support checking whether a path exists and inspecting files; file properties and recorded arrival events serve different purposes in this exercise. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/notebookutils/notebookutils-file-system?utm_source=openai)) Fabric’s Get Metadata pipeline activity can retrieve metadata for use in subsequent validation, offering an interface-based route when connecting these checks to a pipeline. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/get-metadata-activity?utm_source=openai))
+
+Verified course plan date: 2026-10-22

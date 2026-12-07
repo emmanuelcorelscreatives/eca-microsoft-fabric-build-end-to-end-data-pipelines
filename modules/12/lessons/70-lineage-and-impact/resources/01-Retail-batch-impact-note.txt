@@ -1,0 +1,26 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 70: Lineage and Impact
+Resource: Retail batch impact note
+Purpose: Record observed item dependencies and distinguish potential impact from confirmed batch outcomes.
+
+Batch identifier: __________
+Pipeline run identifier: __________
+Stopped activity and observed status: __________
+Input or source item: __________
+Transformation item, if involved: __________
+Configured output destination and table: __________
+Reporting output dependent on that table: __________
+Connected semantic model: __________
+Connected report or other consumer: __________
+
+For each named output or consumer, record:
+Item: __________
+Observed relationship or configuration: __________
+Batch observation (choose only when supported): not run for this batch / ran but needs output inspection / connection found; batch effect not established
+Evidence viewed (lineage, item settings, or run output): __________
+
+Independent branch checked: __________
+Reason included or excluded from this batch's potential-impact list: __________
+
+Keep dependency findings separate from what the specific run established. Leave any field blank until you can inspect it.
+
+Verified course plan date: 2026-10-22

@@ -1,0 +1,23 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 78: Milestone 8: Recover a Failed Batch
+Resource: Daily-sales verification queries
+Purpose: Compare the complete validated snapshot with the reporting result and check the example day-and-store grain.
+
+Use these in the lakehouse New SparkSQL Query editor. Replace table and column names with those in your data dictionary. The duplicate check applies only if daily_sales has one row per reporting_date and store_id.
+
+SELECT COUNT(*) AS row_count,
+       SUM(net_amount) AS total_net_amount
+FROM daily_sales_ready;
+
+SELECT COUNT(*) AS row_count,
+       SUM(net_amount) AS total_net_amount
+FROM daily_sales;
+
+SELECT reporting_date, store_id,
+       COUNT(*) AS rows_at_grain
+FROM daily_sales
+GROUP BY reporting_date, store_id
+HAVING COUNT(*) > 1;
+
+Record the actual returned values. Matching counts and amounts are necessary checks, not proof on their own that every expected batch is present; compare batch coverage with your control record. Equal counts and totals can also hide offsetting amount differences or changed key values. In this full-snapshot copy example, confirm non-null unique keys on both source and target, then compare both directions with EXCEPT over the keys and business columns. A set comparison alone does not detect identical duplicate rows. The lesson companion supplies read-only checks and worked examples.
+
+Verified course plan date: 2026-10-22

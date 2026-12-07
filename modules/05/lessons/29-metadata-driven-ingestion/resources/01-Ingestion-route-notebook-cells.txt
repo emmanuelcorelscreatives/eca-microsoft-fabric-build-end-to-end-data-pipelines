@@ -1,0 +1,51 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 29: Metadata-Driven Ingestion
+Resource: Ingestion route notebook cells
+Purpose: Runnable cells for creating and selecting a small lakehouse configuration.
+
+Attach and pin the project lakehouse as the notebook's default. Run these three Python cells in order.
+
+CELL 1
+import json
+from pathlib import Path
+
+routes = [
+    {
+        'source': 'Files/incoming/orders/',
+        'target': 'Files/bronze/orders/',
+        'active': True,
+        'expected_schema': {
+            'order_id': 'string',
+            'order_date': 'date',
+            'store_id': 'string',
+            'product_id': 'string',
+            'quantity': 'integer',
+            'unit_price': 'decimal'
+        }
+    },
+    {
+        'source': 'Files/incoming/products/',
+        'target': 'Files/bronze/products/',
+        'active': False,
+        'expected_schema': {
+            'product_id': 'string',
+            'product_name': 'string',
+            'category': 'string'
+        }
+    }
+]
+
+CELL 2
+config_path = Path('/lakehouse/default/Files/config/ingestion_routes.json')
+config_path.parent.mkdir(parents=True, exist_ok=True)
+config_path.write_text(json.dumps(routes, indent=2), encoding='utf-8')
+
+CELL 3
+loaded_routes = json.loads(config_path.read_text(encoding='utf-8'))
+active_routes = [route for route in loaded_routes if route['active'] is True]
+for route in active_routes:
+    print(route['source'], '->', route['target'])
+    print('Expected columns:', ', '.join(route['expected_schema']))
+
+The folder paths describe intended routes; the cells do not copy data or check incoming file schemas. Change the example paths to match the folders you intend to use.
+
+Verified course plan date: 2026-10-22

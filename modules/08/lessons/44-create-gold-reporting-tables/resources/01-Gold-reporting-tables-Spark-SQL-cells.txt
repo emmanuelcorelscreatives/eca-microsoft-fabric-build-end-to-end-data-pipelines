@@ -1,0 +1,64 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 44: Create Gold Reporting Tables
+Resource: Gold reporting tables — Spark SQL cells
+Purpose: Run the three aggregations and compare their additive totals in a Fabric notebook.
+
+Attach the lakehouse containing the validated order lines and pin it as the notebook’s default. These cells assume a schema-enabled lakehouse with dbo.validated_order_lines and the seven columns shown below. Substitute your actual table or column names before running. The example sales rule includes only order_status = 'Completed'; apply your documented status rule identically in all three creation cells.
+
+Preview cell:
+%%sql
+SELECT reporting_date, order_id, product_id, store_id, quantity, net_amount, order_status
+FROM dbo.validated_order_lines
+LIMIT 10;
+
+Status-inspection cell:
+%%sql
+SELECT DISTINCT order_status
+FROM dbo.validated_order_lines;
+
+Daily sales cell:
+%%sql
+CREATE OR REPLACE TABLE dbo.gold_daily_sales AS
+SELECT reporting_date,
+       COUNT(*) AS order_lines,
+       COUNT(DISTINCT order_id) AS orders,
+       SUM(quantity) AS units_sold,
+       SUM(net_amount) AS net_sales
+FROM dbo.validated_order_lines
+WHERE order_status = 'Completed'
+GROUP BY reporting_date;
+
+Product performance cell:
+%%sql
+CREATE OR REPLACE TABLE dbo.gold_product_performance AS
+SELECT reporting_date, product_id,
+       COUNT(*) AS order_lines,
+       COUNT(DISTINCT order_id) AS orders,
+       SUM(quantity) AS units_sold,
+       SUM(net_amount) AS net_sales
+FROM dbo.validated_order_lines
+WHERE order_status = 'Completed'
+GROUP BY reporting_date, product_id;
+
+Store performance cell:
+%%sql
+CREATE OR REPLACE TABLE dbo.gold_store_performance AS
+SELECT reporting_date, store_id,
+       COUNT(*) AS order_lines,
+       COUNT(DISTINCT order_id) AS orders,
+       SUM(quantity) AS units_sold,
+       SUM(net_amount) AS net_sales
+FROM dbo.validated_order_lines
+WHERE order_status = 'Completed'
+GROUP BY reporting_date, store_id;
+
+Compare additive totals cell:
+%%sql
+SELECT 'daily' AS table_name, SUM(units_sold) AS units_sold, SUM(net_sales) AS net_sales FROM dbo.gold_daily_sales
+UNION ALL
+SELECT 'product' AS table_name, SUM(units_sold) AS units_sold, SUM(net_sales) AS net_sales FROM dbo.gold_product_performance
+UNION ALL
+SELECT 'store' AS table_name, SUM(units_sold) AS units_sold, SUM(net_sales) AS net_sales FROM dbo.gold_store_performance;
+
+Fabric notebook cells support Spark SQL with %%sql and can be run individually. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/author-execute-notebook?WT.mc_id=DP-MVP-5004032&utm_source=openai)) The pinned default lakehouse establishes the notebook’s lakehouse context. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-engineering/lakehouse-notebook-explore?utm_source=openai)) In a schema-enabled lakehouse, dbo can be used in table names. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-engineering/lakehouse-schemas?utm_source=openai)) Fabric supports CREATE OR REPLACE TABLE ... AS SELECT for replacing a Delta table’s data and schema. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/delta-lake-replace?utm_source=openai)) Written lakehouse tables appear under Tables rather than being limited to a notebook cell’s result. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data?utm_source=openai))
+
+Verified course plan date: 2026-10-22

@@ -1,0 +1,24 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 58: Late and Backfilled Data
+Resource: Prior-date batch decision worksheet
+Purpose: Record the write choice and the reporting periods affected by a late retail batch.
+
+Batch ID: ______
+Received or processed date: ______
+Business date or dates in the records: ______
+Does this file contain every authoritative row for each affected date? Yes / No / Unknown
+Does each changed row have a stable, unique business key? Yes / No
+Must each published correction remain separately queryable? Yes / No
+Chosen approach: Complete-date replacement / Row-level merge / Explicit correction versions
+Reason for choice: ______
+Existing rows to retain: ______
+Keys to update: ______
+Keys to insert: ______
+Rows or dates removed by the source, if applicable: ______
+Affected old business dates: ______
+Affected new business dates: ______
+Reporting outputs to recalculate: Daily sales ______; product performance ______; store performance ______; other ______
+Expected unaffected dates to check: ______
+For the lesson example: received date 2026-10-20; affected business date 2026-10-18; merge A101 line 1 and A102 line 1 into order lines; rebuild daily sales from all order lines; check that 2026-10-19 remains unchanged.
+Fabric reference: replacing a table and replacing partitions are distinct from row-level merge. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/delta-lake-replace?utm_source=openai)) Delta merge requires an unambiguous source row for each updated target row. ([docs.delta.io](https://docs.delta.io/delta-update/?utm_source=openai))
+
+Verified course plan date: 2026-10-22

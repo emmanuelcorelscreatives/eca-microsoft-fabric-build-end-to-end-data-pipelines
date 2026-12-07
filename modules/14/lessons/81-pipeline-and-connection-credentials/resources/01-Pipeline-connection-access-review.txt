@@ -1,0 +1,24 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 81: Pipeline and Connection Credentials
+Resource: Pipeline connection access review
+Purpose: Record the access needed for the retail load without collecting credentials.
+
+Pipeline item: ____________________
+Activity and task: ____________________
+Source connection name: ____________________
+Source connector and authentication method: ____________________
+Source operation required: read order extracts
+Source permission approver: ____________________
+Landing connection name: ____________________
+Landing operation required: write landing output
+Manual run identity and workspace role: ____________________
+Scheduled run identity and workspace role: ____________________
+Connection users or approved group: ____________________
+Connection owner: ____________________
+Access-change contact: ____________________
+Approval state: approved / pending owner confirmation
+
+Record names, methods, tasks, roles, and owners only. Do not record passwords, keys, tokens, or private credential values.
+
+Source grounding: Fabric distinguishes workspace identity from the identity running a pipeline, and requires the runner to have an appropriate workspace role when issuing a workspace identity token. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/security/workspace-identity-authenticate)) A workspace admin manages workspace identity in Workspace settings. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/security/workspace-identity)) The Azure Data Lake Storage Gen2 connector supports workspace identity for pipeline Copy activities and exposes authentication choices in its managed connection form. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/connector-azure-data-lake-storage-gen2-overview?utm_source=openai)) Cloud connections have their own user lists and sharing roles; sharing a stored-credential connection requires care. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/data-source-management?WT.mc_id=DP-MVP-5004032&utm_source=openai)) Workspace identity authentication is not supported for gateway connections. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/security/workspace-identity-authenticate))
+
+Verified course plan date: 2026-10-22

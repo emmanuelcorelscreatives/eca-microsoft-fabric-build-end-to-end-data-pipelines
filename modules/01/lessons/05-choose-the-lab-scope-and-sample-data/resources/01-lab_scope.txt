@@ -1,0 +1,22 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 5: Choose the Lab Scope and Sample Data
+Resource: lab_scope.txt
+Purpose: Record an authorized route and identify the supplied batches without claiming access or a run that has not occurred.
+
+RETAIL LAB SCOPE
+
+Account or training organization: [fill in]
+Workspace approved for this lab: [fill in only after approval]
+Workspace type actually observed: [Fabric capacity / Fabric Trial / not checked]
+Route chosen: [approved Fabric-backed workspace / approved trial-backed workspace / supplied extracts and labeled evidence while access is arranged]
+Conditional worked example: Use an approved training workspace on a Fabric capacity if workspace access and Workspace type are confirmed.
+If using an approved trial, remaining time observed in account menu: [fill in]
+Source for starting lab: supplied synthetic comma-separated files
+Other source or connector dependency, if any: [fill in]
+
+B001 — clean baseline: orders.csv; order_lines.csv; products.csv; stores.csv.
+B002 — defective records: orders.csv; order_lines.csv. Expected findings: invalid order date; unknown product P99; negative quantity; repeated line ID L2001.
+B003 — incomplete batch: orders.csv present; order_lines.csv expected; missing.
+
+These example files contain fictional IDs and amounts. Keep the original B002 defects and the absent B003 file intact.
+
+Verified course plan date: 2026-10-22

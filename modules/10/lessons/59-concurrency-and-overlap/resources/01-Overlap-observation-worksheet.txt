@@ -1,0 +1,13 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 59: Concurrency and Overlap
+Resource: Overlap observation worksheet
+Purpose: Record the two live requests and the decision made while the destination is in use.
+
+Make one row per run and retain a new timestamped observation whenever its status changes.
+
+pipeline | intended_batch_id | run_id | checked_at | observed_status | shared_destination | run_decision | processing_outcome
+________ | ________ | ________ | ________ | ________ | ________ | ________ | ________
+________ | ________ | ________ | ________ | ________ | ________ | ________ | ________
+
+Use actual Fabric run IDs, statuses, and times; do not fill a processing outcome before the run executes. The pipeline canvas exposes pipeline-level concurrency in its Settings pane. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-canvas-experience)) A Wait activity accepts a duration in seconds. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/wait-activity)) Fabric's Run action saves changes before an on-demand execution when needed. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-runs)) The workspace item menu provides View run history, where recent run statuses can be inspected. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-factory/monitoring-hub-pipeline-runs)) Fabric also sets a limit on queued runs per pipeline, so waiting requests should remain visible in the run record rather than being treated as completed work. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-factory/data-factory-limitations))
+
+Verified course plan date: 2026-10-22

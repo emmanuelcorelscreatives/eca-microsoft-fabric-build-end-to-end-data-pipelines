@@ -1,0 +1,11 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 40: Parameters and Query Folding Awareness
+Resource: Transformation parameter and folding check
+Purpose: A short reference for repeating the lesson’s editor checks.
+
+1. In the enriched order-line query, locate the numeric quantity column and keep the existing validation and rejected-record paths intact.
+2. Under Home > Manage parameters, create MinimumQuantity as a Whole Number with current value 1 and a description of the inclusion rule.
+3. Add a greater-than-or-equal-to quantity filter whose value comes from MinimumQuantity. Inspect the new applied step to confirm the parameter reference. ([learn.microsoft.com](https://learn.microsoft.com/en-us/power-query/power-query-query-parameters?utm_source=openai))
+4. Test current value 2 against the available preview; restore 1 before leaving the editor.
+5. Inspect the filtered step’s folding indicator. When supported by the connector, use View query plan or a source-query option for more detail. A file source and a query-capable source need not execute the same filter in the same place. ([learn.microsoft.com](https://learn.microsoft.com/en-us/power-query/power-query-folding?utm_source=openai))
+
+Verified course plan date: 2026-10-22

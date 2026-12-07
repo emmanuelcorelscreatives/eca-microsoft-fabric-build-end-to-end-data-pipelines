@@ -1,0 +1,30 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 89: Present Monitoring and Recovery
+Resource: Operator recovery record
+Purpose: Capture the evidence and decision needed to demonstrate a safe recovery without replacing the failed attempt.
+
+Batch identifier: ______
+Failure detected at: ______
+Last trusted published batch and time: ______
+Failed pipeline run ID: ______
+First failed activity and error: ______
+Completed upstream stages: ______
+Downstream outputs not published or potentially affected: ______
+Quality rule status, failed count, and sample reference: ______
+Evidence saved before changes: ______
+Other active attempt for this batch? ______
+Cause corrected and checked by: ______
+Chosen rerun start and reason: ______
+Repeat-write or duplicate risk checked: ______
+Recovery run ID: ______
+Recovery activity and publication outcomes: ______
+Expected versus observed row counts: ______
+Expected versus observed amount totals: ______
+Duplicate-batch check: ______
+Required quality rules passed? ______
+Published batch and refresh time: ______
+Final operational status and time: ______
+Owner notified or escalation needed: ______
+
+Fabric reference points: The Monitoring hub exposes pipeline run history and run details. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/monitor-pipeline-runs-new-monitoring-hub)) Activity details include inputs, outputs, and errors in the legacy hub. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/monitoring-hub-pipeline-runs)) A pipeline can be rerun from its failed activity rather than necessarily from the beginning. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/monitoring-hub-pipeline-runs)) Run history preserves earlier executions for comparison. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/monitor-pipeline-runs-new-monitoring-hub)) Fabric impact analysis can help identify downstream dependent items when broader impact needs investigation. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/governance/impact-analysis))
+
+Verified course plan date: 2026-10-22

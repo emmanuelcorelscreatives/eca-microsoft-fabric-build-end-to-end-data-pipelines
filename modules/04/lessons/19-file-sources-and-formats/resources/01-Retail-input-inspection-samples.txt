@@ -1,0 +1,39 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 19: File Sources and Formats
+Resource: Retail input inspection samples
+Purpose: Provides reproducible synthetic records and an input-inspection template.
+
+Create orders.csv as UTF-8 text with these exact lines:
+order_id,order_date,store_id,quantity,unit_price,note
+00124,2026-10-20,07,2,12.50,"Gift, boxed"
+00125,2026-10-20,07,1,6.00,
+
+Create orders.jsonl as UTF-8 text with these exact lines; each line is one complete JSON object:
+{"order_id":"00124","order_date":"2026-10-20","store_id":"07","quantity":2,"unit_price":12.50,"fulfillment":{"method":"pickup"}}
+{"order_id":"00125","order_date":"2026-10-20","store_id":"07","quantity":1,"unit_price":6.00,"fulfillment":{"method":"delivery"}}
+
+Illustrative Excel worksheet, named Orders:
+A1: Retail order lines
+Row 2: blank
+A3: order_id | B3: order_date | C3: store_id | D3: quantity | E3: unit_price | F3: note
+A4: 00124 | B4: 2026-10-20 | C4: 07 | D4: 2 | E4: 12.50 | F4: Gift, boxed
+A5: 00125 | B5: 2026-10-20 | C5: 07 | D5: 1 | E5: 6.00 | F5: blank
+For this illustration, treat order_id and store_id as text. The cell layout is an example to inspect, not an attached workbook.
+
+Create input-inspection.txt with these fields for each source:
+Source and representative file:
+Format and compression:
+Record boundary or worksheet and range:
+Header or field-name location:
+Delimiter, quote, and escape rules, if applicable:
+Encoding, if text:
+Observed fields and value types:
+Expected order-line fields and types:
+Empty or null convention:
+Questions for the source owner:
+
+CSV example: orders.csv; uncompressed; one quoted, comma-delimited record per row; header on row 1; inspect the encoding and row ending; keep identifiers as text; agree on the empty note convention.
+JSON example: orders.jsonl; uncompressed; one object per line; inspect nested fulfillment.method and value types; confirm encoding.
+Parquet example: obtain an actual .parquet source file and inspect its schema and compression with a Parquet-aware reader; do not substitute this text template for file metadata.
+Excel example: Orders worksheet; start at A3 with the header in row 3; inspect displayed values and intended field types.
+
+Verified course plan date: 2026-10-22

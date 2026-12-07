@@ -1,0 +1,12 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 5: Choose the Lab Scope and Sample Data
+Resource: B002/order_lines.csv
+Purpose: Synthetic defective-batch lines containing an unknown product, a negative quantity, and a repeated line ID.
+
+line_id,order_id,product_id,quantity,unit_price
+L2001,O2001,P10,1,12.50
+L2002,O2001,P99,1,9.00
+L2003,O2002,P20,-2,8.00
+L2001,O2001,P10,1,12.50
+
+
+Verified course plan date: 2026-10-22

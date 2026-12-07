@@ -1,0 +1,76 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 52: Control Tables and Run Metadata
+Resource: Run-control notebook cells
+Purpose: Copyable cells for the demonstrated parameter, first write, measured count, update, and verification.
+
+Attach and pin the intended lakehouse as the notebook's default. These cells use its schema-enabled default dbo schema. For a lakehouse without schemas, replace every dbo.run_control with run_control. Run the cells in order; do not put the setup and first write after the sample count.
+
+CELL 1 — designate this Python cell as the notebook parameter cell:
+expected_batch_id = "retail-001"
+
+CELL 2 — create the control table without replacing existing records:
+spark.sql("""
+CREATE TABLE IF NOT EXISTS dbo.run_control (
+    run_id STRING,
+    expected_batch_id STRING,
+    start_time TIMESTAMP,
+    status STRING,
+    row_count BIGINT,
+    updated_at TIMESTAMP
+) USING DELTA
+""")
+
+CELL 3 — append the start record:
+from datetime import datetime, timezone
+from uuid import uuid4
+from pyspark.sql.functions import col
+from pyspark.sql.types import StructType, StructField, StringType, TimestampType, LongType
+
+run_id = str(uuid4())
+started_at = datetime.now(timezone.utc)
+schema = StructType([
+    StructField("run_id", StringType(), False),
+    StructField("expected_batch_id", StringType(), False),
+    StructField("start_time", TimestampType(), False),
+    StructField("status", StringType(), False),
+    StructField("row_count", LongType(), True),
+    StructField("updated_at", TimestampType(), False),
+])
+row = [(run_id, expected_batch_id, started_at, "Started", None, started_at)]
+spark.createDataFrame(row, schema).write.format("delta").mode("append").saveAsTable("dbo.run_control")
+
+CELL 4 — inspect the start record before counting:
+display(spark.table("dbo.run_control").filter(col("run_id") == run_id))
+
+CELL 5 — count matching rows in controlled sample data:
+orders_df = spark.createDataFrame(
+    [("o-01", "retail-001"),
+     ("o-02", "retail-001"),
+     ("o-03", "retail-001"),
+     ("o-04", "retail-002")],
+    ["order_id", "batch_id"]
+)
+row_count = orders_df.filter(col("batch_id") == expected_batch_id).count()
+print(row_count)
+
+CELL 6 — update only this execution's record:
+from delta.tables import DeltaTable
+from pyspark.sql.functions import current_timestamp, lit
+
+DeltaTable.forName(spark, "dbo.run_control").update(
+    condition=col("run_id") == run_id,
+    set={
+        "status": lit("Counted"),
+        "row_count": lit(row_count),
+        "updated_at": current_timestamp()
+    }
+)
+
+CELL 7 — inspect the stored record:
+display(spark.table("dbo.run_control")
+    .filter(col("run_id") == run_id)
+    .select("run_id", "expected_batch_id", "start_time",
+            "status", "row_count", "updated_at"))
+
+For a pipeline run, pass the existing pipeline batch parameter to the Notebook activity's expected_batch_id base parameter. Replace the sample orders_df with the actual DataFrame at the counting point you intend to record.
+
+Verified course plan date: 2026-10-22

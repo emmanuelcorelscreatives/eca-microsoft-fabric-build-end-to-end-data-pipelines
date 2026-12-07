@@ -1,0 +1,15 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 26: Connection and Credential Boundaries
+Resource: Ingestion access-boundary worksheet
+Purpose: Record the four access checks for a proposed source without recording credentials.
+
+Proposed source: ______
+Fabric workspace and pipeline: ______
+1. Workspace access — Who needs to work with the pipeline? Where will their workspace role be checked? ______
+2. Connection access — Which existing connection will be used? Who can use it, and who manages it? ______
+3. Connection metadata and authentication — What source type, server or endpoint, database, and authentication method are specified? Record no passwords, keys, or tokens. ______
+4. Source-data permission — What identity is presented to the source? Who confirms that it can read the required order data? ______
+Destination check — Who confirms permission to write to the intended lakehouse destination? ______
+Diagnostic prompts — Connection absent from the selector: check connection access. Pipeline cannot be edited: check workspace access. Database reached but order data cannot be read: check source-data permission.
+Microsoft’s documentation describes the Fabric connection fields and authentication choices, connection-level sharing, workspace access, copy-activity connection selection, and Azure SQL Database authorization separately. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/connector-azure-sql-database?utm_source=openai))
+
+Verified course plan date: 2026-10-22

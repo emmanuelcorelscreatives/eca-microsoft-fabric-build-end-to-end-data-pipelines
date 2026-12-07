@@ -1,0 +1,16 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 36: Milestone 3: Create the Validated Orders Flow
+Resource: rejection_reason formula
+Purpose: Paste into the Custom column formula field of orders_assessed after keeping and trimming the six source columns as text.
+
+if [order_id] = null or [order_id] = "" then "missing order_id"
+else if [line_id] = null or [line_id] = "" then "missing line_id"
+else if [product_id] = null or [product_id] = "" then "missing product_id"
+else if [store_id] = null or [store_id] = "" then "missing store_id"
+else if (try Date.FromText([order_date], [Format="yyyy-MM-dd", Culture="en-US"]) otherwise null) = null then "invalid order_date"
+else if (try Number.FromText([quantity], "en-US") otherwise null) = null then "invalid quantity"
+else if Number.FromText([quantity], "en-US") <= 0 then "quantity must be positive"
+else null
+
+For the sample only: expected after a completed, correctly configured refresh is 3 accepted rows and 4 rejected rows. These are expected results calculated from the supplied input and rules, not a claim that a particular workspace run succeeded. Microsoft’s Power Query documentation covers custom columns, try expressions, and the date and number conversion functions. ([learn.microsoft.com](https://learn.microsoft.com/power-query/add-custom-column?utm_source=openai))
+
+Verified course plan date: 2026-10-22

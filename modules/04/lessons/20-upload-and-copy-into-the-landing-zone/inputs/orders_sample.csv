@@ -1,0 +1,4 @@
+order_id,order_line_id,order_date,product_id,store_id,quantity,unit_price
+ORD1001,1,2025-01-15,P100,S10,2,12.50
+ORD1001,2,2025-01-15,P200,S10,1,8.00
+ORD1002,1,2025-01-15,P100,S20,3,12.50

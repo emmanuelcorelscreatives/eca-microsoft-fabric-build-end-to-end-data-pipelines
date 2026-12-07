@@ -1,0 +1,27 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 27: Parameterize Paths and Dates
+Resource: Ingestion parameter worksheet
+Purpose: Record the four run inputs and check the paths they construct.
+
+Test setup: Place orders.csv in the lakehouse Files area at staged/orders/run_date=2026-10-20/batch_id=orders-20261020-01/orders.csv.
+
+Pipeline parameters (type String):
+sourceFolder = staged/orders
+runDate = 2026-10-20
+batchId = orders-20261020-01
+destinationFolder = bronze/orders
+
+Source folder expression:
+@concat(pipeline().parameters.sourceFolder,'/run_date=',pipeline().parameters.runDate,'/batch_id=',pipeline().parameters.batchId)
+Source file name: orders.csv
+Expected source path relative to Files: staged/orders/run_date=2026-10-20/batch_id=orders-20261020-01/orders.csv
+
+Destination folder expression:
+@concat(pipeline().parameters.destinationFolder,'/run_date=',pipeline().parameters.runDate,'/batch_id=',pipeline().parameters.batchId)
+Destination file name: orders.csv
+Expected destination path relative to Files: bronze/orders/run_date=2026-10-20/batch_id=orders-20261020-01/orders.csv
+
+Before running: Confirm the selected lakehouse connections, confirm that the source file exists, and keep base folder values free of trailing slashes. After running: Inspect Output, then confirm the destination file in Files. For another batch, supply its own runDate and batchId and verify its source file before running.
+
+Reference: Microsoft Learn, Parameters for Data Factory in Microsoft Fabric; Configure lakehouse in a copy activity. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/parameters))
+
+Verified course plan date: 2026-10-22

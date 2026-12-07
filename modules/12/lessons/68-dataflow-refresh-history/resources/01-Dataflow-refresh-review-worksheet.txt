@@ -1,0 +1,17 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 68: Dataflow Refresh History
+Resource: Dataflow refresh review worksheet
+Purpose: Keep pipeline, refresh, and batch-output evidence distinct during an existing-run review.
+
+Pipeline run: __________  Batch identifier: __________
+Dataflow item: __________  Pipeline Dataflow activity status and start time: __________
+Matching refresh start time: __________  Refresh status: __________  Duration: __________
+Request ID: __________  Session ID: __________
+Validated-output activity: __________  Statistic shown and value: __________
+Rejected-output activity: __________  Statistic shown and value: __________
+Batch-specific validated count and evidence location: __________
+Batch-specific rejected count and evidence location: __________
+Failed table or activity: __________  Error text: __________
+Difference between pipeline activity and refresh evidence: __________
+Sources for interface fields and interpretation: ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-factory/dataflows-gen2-monitor))
+
+Verified course plan date: 2026-10-22

@@ -1,0 +1,38 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 48: Milestone 4: Publish the Reporting Layer
+Resource: Read-only publication comparison queries
+Purpose: Run repeatable checks in the Fabric SQL analytics endpoint using actual table and column names.
+
+These examples assume dbo schema and the names shown below. Substitute your actual schema, tables, amount columns, and reporting-date column before running.
+
+Important continuation check: Lesson 44 creates dbo.validated_order_lines and gold net_sales, not the alternate names below. If following that writer, use those actual names AND restrict the silver comparison to order_status = 'Completed', matching all three gold creation cells. Comparing unfiltered silver with Completed-only gold is invalid. See the lesson's matching-schema companion for a ready read-only query. Distinct orders are not additive across product groups; row counts need not match across grains.
+
+Overall comparison:
+SELECT 'silver_order_lines' AS table_name, COUNT_BIG(*) AS row_count, SUM(net_amount) AS total_net_amount
+FROM dbo.silver_order_lines
+UNION ALL
+SELECT 'gold_daily_sales', COUNT_BIG(*), SUM(net_sales_amount)
+FROM dbo.gold_daily_sales
+UNION ALL
+SELECT 'gold_product_performance', COUNT_BIG(*), SUM(net_sales_amount)
+FROM dbo.gold_product_performance
+UNION ALL
+SELECT 'gold_store_performance', COUNT_BIG(*), SUM(net_sales_amount)
+FROM dbo.gold_store_performance;
+
+For the date-specific comparison, replace YYYY-MM-DD in both predicates with the same date you selected from your real data:
+SELECT 'silver_order_lines' AS table_name, SUM(net_amount) AS total_net_amount
+FROM dbo.silver_order_lines
+WHERE reporting_date = 'YYYY-MM-DD'
+UNION ALL
+SELECT 'gold_daily_sales', SUM(net_sales_amount)
+FROM dbo.gold_daily_sales
+WHERE reporting_date = 'YYYY-MM-DD';
+
+Queryability checks:
+SELECT TOP (5) * FROM dbo.gold_daily_sales;
+SELECT TOP (5) * FROM dbo.gold_product_performance;
+SELECT TOP (5) * FROM dbo.gold_store_performance;
+
+The lakehouse SQL analytics endpoint supports read-only queries over discoverable lakehouse Delta tables. The Fabric SQL query editor provides New SQL query, Run, and a results grid. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint?trk=article-ssr-frontend-pulse_little-text-block&utm_source=openai))
+
+Verified course plan date: 2026-10-22

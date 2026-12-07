@@ -1,0 +1,19 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 10: Development and Production Boundaries
+Resource: Retail environment boundary worksheet
+Purpose: Record the two proposed areas and make a repeatable hold-or-move decision for a retail pipeline change.
+
+Development workspace — proposed use: sample inputs, draft transformations, test runs, and review evidence.
+Reporting workspace — proposed use: reviewed reporting outputs, reporting runs, and reports used by consumers.
+Boundary: development changes do not directly update reporting outputs.
+
+For each proposed change, record:
+1. Changed items and their dependent outputs: __________
+2. Known development batch and expected result: __________
+3. Result of checking related outputs: __________
+4. Intended reporting data and connections: __________
+5. Responsible review and decision — Hold in development / Ready for a controlled move: __________
+6. Reporting-side verification after the move: __________
+
+Fabric workspaces collect related items, including lakehouses and reports. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/fundamentals/workspaces?utm_source=openai)) Fabric’s active workspace is generally the destination for a new item unless another is chosen. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/get-started/fabric-home?trk=article-ssr-frontend-pulse_little-text-block&utm_source=openai)) Microsoft recommends separating development or testing from content used by consumers to reduce disruption. ([learn.microsoft.com](https://learn.microsoft.com/en-us/power-bi/guidance/powerbi-implementation-planning-workspaces-workspace-level-planning?utm_source=openai)) Fabric deployment pipelines can move supported item content between stages, but deployed data, permissions, and credentials are not copied with that content. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines?utm_source=openai))
+
+Verified course plan date: 2026-10-22

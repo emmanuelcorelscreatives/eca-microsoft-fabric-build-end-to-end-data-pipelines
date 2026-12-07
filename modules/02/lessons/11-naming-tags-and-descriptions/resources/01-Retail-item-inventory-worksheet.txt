@@ -1,0 +1,48 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 11: Naming, Tags and Descriptions
+Resource: Retail item inventory worksheet
+Purpose: Copy the naming pattern and adapt each planned item's purpose, owner, and sensitivity note.
+
+Naming pattern: retail_<purpose>_<item>_<area>
+Areas used in this plan: dev, reporting
+
+Type: Lakehouse
+Name: retail_orders_lakehouse_dev
+Description: Holds landed retail order files and tables used to prepare validated orders.
+Owner: Data engineering team (proposed)
+Sensitivity note: Synthetic training orders; confirm organizational label before publication.
+Suggested tags: retail, development
+
+Type: Dataflow Gen2
+Name: retail_orders_dataflow_dev
+Description: Turns landed retail order records into validated order lines and records needing review.
+Owner: Data engineering team (proposed)
+Sensitivity note: Synthetic training orders; confirm organizational label before publication.
+Suggested tags: retail, development
+
+Type: Pipeline
+Name: retail_orders_pipeline_dev
+Description: Coordinates the retail order load and records whether processing completes.
+Owner: Data engineering team (proposed)
+Sensitivity note: Synthetic training orders; confirm organizational label before publication.
+Suggested tags: retail, development
+
+Type: Report
+Name: retail_daily_sales_report_reporting
+Description: Presents daily retail sales results for review.
+Owner: Retail analytics team (proposed)
+Sensitivity note: Synthetic training data; confirm organizational label before publication.
+Suggested tags: retail, reporting
+
+Adapt for another planned item:
+Type:
+Name: retail_<purpose>_<item>_<area>
+Description: <What it contains or does, and its business purpose.>
+Owner: <Accountable person or team; mark proposed assignments.>
+Sensitivity note: <What is known about the content; confirm the applicable organizational label.>
+Suggested tags: <Project and area, using available organizational tags.>
+
+Review: Do the names use the same pattern? Does each description add information beyond its name? Is an owner identified? Does the sensitivity note describe the planned content without claiming that a label has been applied?
+
+Fabric reference: Item names and descriptions are item metadata. ([learn.microsoft.com](https://learn.microsoft.com/en-us/rest/api/fabric/core/items/update-item?utm_source=openai)) Tags are selected from those managed by tenant or domain administrators and can be applied in an item's Tags settings. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/governance/tags-apply?utm_source=openai)) Fabric sensitivity labels are a distinct item setting. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/fundamentals/apply-sensitivity-labels?utm_source=openai))
+
+Verified course plan date: 2026-10-22

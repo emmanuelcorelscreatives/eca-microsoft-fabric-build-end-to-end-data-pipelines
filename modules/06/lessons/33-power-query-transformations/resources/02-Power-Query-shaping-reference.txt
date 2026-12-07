@@ -1,0 +1,9 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 33: Power Query Transformations
+Resource: Power Query shaping reference
+Purpose: Summarizes the demonstrated settings and provides Microsoft documentation for the interface behavior.
+
+Practice sequence: filter record_type to ORDER; rename order_ref to order_id; split product_detail by the left-most | into columns; rename the resulting columns product_code and product_name; replace the entire tag_b cell value Chkout with Checkout; merge tag_a and tag_b with a space into entry_label; reorder columns; name the applied steps.
+
+Power Query records transformations in Applied steps and lets you select a step to inspect its preview. ([learn.microsoft.com](https://learn.microsoft.com/en-us/power-query/applied-steps?source=recommendations&utm_source=openai)) Microsoft documents the Online split settings, including left-most delimiter and splitting into columns rather than rows. ([learn.microsoft.com](https://learn.microsoft.com/en-gb/power-query/split-columns-delimiter?utm_source=openai)) For text columns, Replace values can match an entire cell instead of a substring. ([learn.microsoft.com](https://learn.microsoft.com/en-us/power-query/replace-values?utm_source=openai)) Merge columns combines selected columns into one; Merge queries joins separate tables. ([learn.microsoft.com](https://learn.microsoft.com/en-us/powerquery-m/table-combinecolumns?utm_source=openai)) Columns can be moved through the Move menu or by dragging, and step names can be edited through Properties. ([learn.microsoft.com](https://learn.microsoft.com/en-us/power-query/move-columns?utm_source=openai))
+
+Verified course plan date: 2026-10-22

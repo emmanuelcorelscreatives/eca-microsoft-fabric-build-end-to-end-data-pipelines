@@ -1,0 +1,59 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 24: Milestone 2: Land the Retail Files
+Resource: retail_landing_inventory.txt
+Purpose: Record expected batches separately from observed landing evidence, reconcile each batch, and guide sixty minutes of separate practice.
+
+RETAIL LANDING INVENTORY
+Workspace: __________
+Lakehouse: __________
+Source: retail_orders
+
+Expected batch 1
+Extraction date: 2026-10-19
+Batch ID: batch-001
+Expected filename: orders_2026-10-19_batch-001.csv
+Expected path: Files/bronze/retail_orders/extract_date=2026-10-19/batch_id=batch-001/orders_2026-10-19_batch-001.csv
+Expected data rows, excluding header: 2
+Observed filename: __________
+Observed path: __________
+Observed data rows: __________
+Number of files claiming this source, date, and batch: __________
+Status (ready / missing / duplicate / review / unresolved): __________
+Evidence or issue: __________
+
+Expected batch 2
+Extraction date: 2026-10-20
+Batch ID: batch-002
+Expected filename: orders_2026-10-20_batch-002.csv
+Expected path: Files/bronze/retail_orders/extract_date=2026-10-20/batch_id=batch-002/orders_2026-10-20_batch-002.csv
+Expected data rows, excluding header: 3
+Observed filename: __________
+Observed path: __________
+Observed data rows: __________
+Number of files claiming this source, date, and batch: __________
+Status (ready / missing / duplicate / review / unresolved): __________
+Evidence or issue: __________
+
+Expected batch 3
+Extraction date: 2026-10-21
+Batch ID: batch-003
+Expected filename: orders_2026-10-21_batch-003.csv
+Expected path: Files/bronze/retail_orders/extract_date=2026-10-21/batch_id=batch-003/orders_2026-10-21_batch-003.csv
+Expected data rows, excluding header: 2
+Observed filename: __________
+Observed path: __________
+Observed data rows: __________
+Number of files claiming this source, date, and batch: __________
+Status (ready / missing / duplicate / review / unresolved): __________
+Evidence or issue: __________
+
+Landing decision: proceed / hold / unresolved: __________
+Reason and affected batch IDs: __________
+
+SEPARATE PRACTICE — 60 MINUTES
+15 minutes: Save and inspect the three supplied CSV files; check headers, filenames, and expected data-row counts.
+20 minutes: Upload each file to its matching Fabric lakehouse Files folder.
+15 minutes: Fill observed fields from the lakehouse, revisit all three folders, and reconcile the inventory.
+10 minutes: Using only your own practice file, temporarily move one file out of its expected batch folder. Record the changed status, return the file, verify its location, and update the status from what you observe.
+
+
+Verified course plan date: 2026-10-22

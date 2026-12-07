@@ -1,0 +1,12 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 34: Set Types and Normalize Values
+Resource: order_lines_type_sample.csv
+Purpose: Five synthetic order lines for repeating the type and normalization demonstration.
+
+OrderID;OrderDate;Quantity;UnitPrice;Category;StoreCode
+A101;22/10/2026;2;12,50;" apparel ";" s01 "
+A102;23/10/2026;3;8,00;APPAREL;S02
+A103;24/10/2026;two;10,00;" Home ";" S01 "
+A104;25/10/2026;1;4,75;home;S03
+A105;26/10/2026;4;6,20;" app ";S02
+
+Verified course plan date: 2026-10-22

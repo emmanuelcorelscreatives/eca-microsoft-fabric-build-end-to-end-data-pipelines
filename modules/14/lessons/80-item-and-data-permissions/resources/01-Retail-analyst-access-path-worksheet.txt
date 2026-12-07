@@ -1,0 +1,19 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 80: Item and Data Permissions
+Resource: Retail analyst access-path worksheet
+Purpose: Record the permission path for an approved report reader and a separate direct-table request.
+
+Person or approved group: ______
+Requested action: view report / query table: ______
+Workspace: ______  Workspace role, if any: ______
+Report: ______  Direct share or app audience: ______
+Semantic model: ______  Report-consumption access checked: yes / no
+Lakehouse: ______  Item Read permission checked: yes / no
+Direct-data route, if requested: OneLake / SQL analytics endpoint / neither
+Approved table or folder: ______
+OneLake roles and Granted data checked, including broader grants: yes / no / not applicable
+SQL analytics endpoint data access mode checked, if applicable: yes / no / not applicable
+Test performed by intended recipient: ______  Observed outcome: ______
+Permission still needed, if any: ______
+Reference: Microsoft Fabric permission model ([learn.microsoft.com](https://learn.microsoft.com/fabric/security/permission-model?utm_source=openai)); lakehouse sharing ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sharing?utm_source=openai)); OneLake security roles ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/onelake/security/create-manage-roles?utm_source=openai)); report sharing ([learn.microsoft.com](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-share-dashboards?utm_source=openai)).
+
+Verified course plan date: 2026-10-22

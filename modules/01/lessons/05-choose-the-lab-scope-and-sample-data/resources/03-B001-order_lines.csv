@@ -1,0 +1,11 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 5: Choose the Lab Scope and Sample Data
+Resource: B001/order_lines.csv
+Purpose: Synthetic clean lines: two for O1001 and one for O1002.
+
+line_id,order_id,product_id,quantity,unit_price
+L1001,O1001,P10,2,12.50
+L1002,O1001,P20,1,8.00
+L1003,O1002,P10,1,12.50
+
+
+Verified course plan date: 2026-10-22

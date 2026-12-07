@@ -1,0 +1,36 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 60: Milestone 5: Schedule the Daily Load
+Resource: Daily batch run record
+Purpose: Capture observed evidence from two batch runs and one repeat attempt without confusing a run ID with a batch identifier.
+
+Pipeline and workspace: ______
+Schedule frequency, time zone, start, end: ______
+Schedule enabled after lab? Yes / No; confirmed at: ______
+How the unattended pipeline selects a new eligible batch: ______
+
+Attempt 1 — October 19 input
+Batch identifier: ______  Source path: ______  Run date: ______
+Trigger type: ______  Actual run ID: ______  Final run status: ______
+Batch-check branch taken: ______  Completed control status: ______
+Trusted-output check and observed value: ______
+
+Attempt 2 — October 20 input
+Batch identifier: ______  Source path: ______  Run date: ______
+Trigger type: ______  Actual run ID: ______  Final run status: ______
+Batch-check branch taken: ______  Completed control status: ______
+Trusted-output check and observed value: ______
+
+Before repeat attempt — October 19 completed control record: ______
+Before repeat attempt — October 19 trusted-output check: ______
+
+Attempt 3 — repeat the exact October 19 input
+Batch identifier: ______  Source path: ______  Run date: ______
+Trigger type: ______  Actual run ID: ______  Final run status: ______
+Batch-check branch taken: ______  Processing or publication writes observed? ______
+After repeat — October 19 completed control record: ______
+After repeat — October 19 trusted-output check: ______
+
+Final comparison: distinct completed batch identifiers: ______
+Is the October 19 trusted output unchanged after the repeat? ______
+Any failed or unexpected activity requiring investigation: ______
+
+Verified course plan date: 2026-10-22

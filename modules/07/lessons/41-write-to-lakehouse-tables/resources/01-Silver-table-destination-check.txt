@@ -1,0 +1,12 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 41: Write to Lakehouse Tables
+Resource: Silver table destination check
+Purpose: Keep the table target and refresh choice clear while configuring the enriched query.
+
+□ Select the enriched tabular query and choose "Home" → "Add data destination" → "Lakehouse". A Dataflow Gen2 destination belongs to an individual tabular query. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/dataflow-gen2-data-destinations-and-managed-settings))
+□ Select a writable connection, then choose the intended lakehouse and "New table". A new destination table is created during refresh. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/dataflow-gen2-data-destinations-and-managed-settings))
+□ For the example, record lakehouse "RetailLakehouse", schema "dbo", and table "silver_order_lines". In schema-enabled lakehouses, "dbo" is the default schema; named schemas are separate from table names. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-engineering/lakehouse-schemas?utm_source=openai))
+□ Review destination column mapping and types. For deliberate manual settings, switch off "Use automatic settings", set "Update method" to "Replace", and set "Schema options on publish" to "Fixed schema". Replace substitutes the destination’s rows on refresh; Fixed schema prevents automatic column-structure changes. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/dataflow-gen2-data-destinations-and-managed-settings))
+□ Use "Append" only when adding the query output to existing rows is intended. Append does not provide schema changes through the schema-on-publish option. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/dataflow-gen2-data-destinations-and-managed-settings))
+□ Select "Save settings" and check "Data destination" on the query. Treat the saved destination as a configuration, not evidence of a completed refresh or a verified count. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/tutorial-end-to-end-dataflow))
+
+Verified course plan date: 2026-10-22

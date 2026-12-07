@@ -1,0 +1,44 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 22: Schema Drift and Late Files
+Resource: Landing inspection example
+Purpose: Five small synthetic CSV files, an arrival plan, and a reusable landing-inventory pattern for the demonstrated inspection.
+
+Create the following example files with the stated contents and place them in the indicated lakehouse Files folders if following the demonstration. Each CSV has one header line and one data line.
+
+/Files/landing/source=orders/extract_date=2026-10-01/batch_id=B201/orders_part01.csv
+order_id,line_id,quantity,unit_price
+1001,1,2,10.00
+
+/Files/landing/source=orders/extract_date=2026-10-02/batch_id=B202/orders_part01.csv
+order_id,line_id,quantity,unit_price,sales_channel
+1002,1,1,15.00,online
+
+/Files/landing/source=orders/extract_date=2026-10-03/batch_id=B203/orders_part01.csv
+order_id,line_id,quantity,price_each
+1003,1,3,8.00
+
+/Files/landing/source=orders/extract_date=2026-10-04/batch_id=B204/orders_part01.csv
+order_id,line_id,quantity,unit_price
+1004,1,2,12.00
+
+/Files/landing/source=orders/extract_date=2026-10-04/batch_id=B204/orders_part01_copy.csv
+order_id,line_id,quantity,unit_price
+1004,1,2,12.00
+
+/Files/landing/source=orders/extract_date=2026-10-05/batch_id=B205/orders_part01.csv
+order_id,line_id,quantity,unit_price
+1005,1,1,20.00
+
+arrival_plan.txt — illustrative agreed plan and receipt record:
+B205 | expected 2026-10-05 09:00 UTC | recorded receipt 2026-10-05 10:15 UTC
+
+landing_inventory.txt — worked example; replace observations with what you actually inspect:
+Expected header: order_id,line_id,quantity,unit_price
+B201 | /Files/landing/source=orders/extract_date=2026-10-01/batch_id=B201/orders_part01.csv | expected four-column header | observed four-column header and previewed row | reference
+B202 | /Files/landing/source=orders/extract_date=2026-10-02/batch_id=B202/orders_part01.csv | expected four-column header | observed sales_channel in header | new column: sales_channel
+B203 | /Files/landing/source=orders/extract_date=2026-10-03/batch_id=B203/orders_part01.csv | expected unit_price | observed price_each instead; unit_price absent | possible renamed header: unit_price to price_each; confirm meaning
+B204 | /Files/landing/source=orders/extract_date=2026-10-04/batch_id=B204/orders_part01.csv ; /Files/landing/source=orders/extract_date=2026-10-04/batch_id=B204/orders_part01_copy.csv | expected file list to be confirmed | observed matching headers and previewed rows in two files | suspected duplicate delivery; confirm expected file list
+B205 | /Files/landing/source=orders/extract_date=2026-10-05/batch_id=B205/orders_part01.csv | expected receipt 2026-10-05 09:00 UTC and four-column header | recorded receipt 2026-10-05 10:15 UTC; observed matching header | late arrival: 75 minutes after expected time
+
+For your own batches, record the source, batch ID, full observed path, expected header or arrival time, observed header or recorded receipt time, and a precise discrepancy. Identify whether an observation came from a file preview, a source plan, or a receipt record.
+
+Verified course plan date: 2026-10-22

@@ -1,0 +1,7 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 20: Upload and Copy into the Landing Zone
+Resource: Microsoft Learn references
+Purpose: Further reading for the demonstrated lakehouse actions and the identified pipeline copy route.
+
+Lakehouse explorer explains the separate Files and Tables surfaces, folder browsing, and CSV preview. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-engineering/navigate-lakehouse-explorer?utm_source=openai)) Microsoft Learn documents the folder menu path Upload > Upload files. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/get-started-csv-upload)) Its OneLake quickstart shows local-file upload, confirmation in Files, and the distinction between a raw CSV and a table. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/onelake/create-lakehouse-onelake)) The lakehouse ingestion tutorial shows a Fabric pipeline Copy data activity writing to the lakehouse Files area. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-engineering/tutorial-lakehouse-data-ingestion))
+
+Verified course plan date: 2026-10-22

@@ -1,0 +1,31 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 43: Fact and Dimension Thinking
+Resource: Retail grain practice sheet
+Purpose: Let students restate the grain and reproduce the small, read-only query example.
+
+Illustrative records only; these are not course-lab results.
+
+Order 1001, line 1: product P10, store S01, reporting date 2026-10-20, quantity 2, unit price 10.00, line amount 20.00, order total 35.00.
+Order 1001, line 2: product P20, store S01, reporting date 2026-10-20, quantity 1, unit price 15.00, line amount 15.00, order total 35.00.
+Order 1002, line 1: product P10, store S02, reporting date 2026-10-21, quantity 1, unit price 12.00, line amount 12.00, order total 12.00.
+
+Write one sentence for each grain: order lines—one row per order number and line number; products—one row per product; stores—one row per store; dates—one row per calendar date; optional order descriptions—one row per order; illustrative daily sales—one row per reporting date across products and stores. A fact carries observations and measures at a consistent grain; dimensions supply keys and descriptive fields for filtering or grouping. ([learn.microsoft.com](https://learn.microsoft.com/power-bi/guidance/star-schema?utm_source=openai))
+
+In Microsoft Fabric, open the lakehouse’s "SQL analytics endpoint", choose "New SQL query", and run the following read-only query. The lakehouse endpoint provides a SQL query editor; the inline "VALUES" expression supplies this example’s rows without creating a table. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint?trk=article-ssr-frontend-pulse_little-text-block&utm_source=openai))
+
+WITH lines AS (
+  SELECT * FROM (VALUES
+    (1001, 1, 'P10', 'S01', CAST('2026-10-20' AS date), 2, 10.00, 35.00),
+    (1001, 2, 'P20', 'S01', CAST('2026-10-20' AS date), 1, 15.00, 35.00),
+    (1002, 1, 'P10', 'S02', CAST('2026-10-21' AS date), 1, 12.00, 12.00)
+  ) AS sample(order_id, line_number, product_id, store_id, reporting_date, quantity, unit_price, order_total)
+)
+SELECT reporting_date,
+       SUM(quantity * unit_price) AS sales_amount,
+       SUM(order_total) AS repeated_order_total
+FROM lines
+GROUP BY reporting_date
+ORDER BY reporting_date;
+
+Check your reasoning against the example: for 2026-10-20, line amounts total 35.00, whereas the order total repeated on two lines sums to 70.00. For 2026-10-21, both sums are 12.00. The order number can stay on a line fact when it is needed only for filtering; a separate order-level dimension is useful when order-level descriptions are needed. ([learn.microsoft.com](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema?WT.mc_id=AI-MVP-5004077&utm_source=openai))
+
+Verified course plan date: 2026-10-22

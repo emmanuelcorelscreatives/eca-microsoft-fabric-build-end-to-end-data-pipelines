@@ -1,0 +1,9 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 5: Choose the Lab Scope and Sample Data
+Resource: B003/orders.csv
+Purpose: Synthetic incomplete-batch header. B003 intentionally has no order_lines.csv resource or file.
+
+order_id,order_date,store_id,status
+O3001,2026-10-22,S01,Completed
+
+
+Verified course plan date: 2026-10-22

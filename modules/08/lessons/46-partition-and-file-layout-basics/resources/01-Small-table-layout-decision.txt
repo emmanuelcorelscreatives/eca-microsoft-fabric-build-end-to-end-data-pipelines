@@ -1,0 +1,7 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 46: Partition and File Layout Basics
+Resource: Small-table layout decision
+Purpose: Record a layout choice for each retail reporting table after inspecting its actual files.
+
+For each table—daily sales, product performance, and store performance—record its actual name, reporting grain, date column if present, approximate data volume, observed file pattern, and how new data is written. Starting choice for this small lab: no explicit table partitions. Reconsider only if substantially larger partitions and the write pattern give a concrete benefit. A landing folder under Files is not a partition of a Delta table under Tables. Fabric’s lakehouse explorer provides separate table and file views, and its table File view exposes underlying table files. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-engineering/navigate-lakehouse-explorer)) Delta partitioning creates directories for distinct partition values; high-cardinality or thin date partitions can produce many small files, while separate concurrent writers can be a reason to consider partitions. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/delta-lake-partitioning)) Numerous small files add file and metadata work. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture))
+
+Verified course plan date: 2026-10-22

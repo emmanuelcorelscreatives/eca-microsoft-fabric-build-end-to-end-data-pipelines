@@ -1,0 +1,10 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 5: Choose the Lab Scope and Sample Data
+Resource: B002/orders.csv
+Purpose: Synthetic defective-batch headers, including one invalid calendar date.
+
+order_id,order_date,store_id,status
+O2001,2026-10-21,S01,Completed
+O2002,2026-13-22,S02,Completed
+
+
+Verified course plan date: 2026-10-22

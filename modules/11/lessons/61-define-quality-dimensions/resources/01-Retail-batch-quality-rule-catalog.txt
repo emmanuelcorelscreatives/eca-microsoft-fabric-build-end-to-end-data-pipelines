@@ -1,0 +1,15 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 61: Define Quality Dimensions
+Resource: Retail batch quality rule catalog
+Purpose: Copyable starting catalog for agreeing batch-level quality rules and assigning real owners.
+
+Dimension	Question	Scope	Proposed threshold	Owner	On breach
+Completeness	All expected files and required keys present?	Daily batch and order lines	0 missing files or required keys	Ingestion owner	Hold batch
+Validity	Dates parse and quantity > 0?	Order lines	0 invalid trusted lines	Data steward	Exclude affected lines
+Uniqueness	Source + order + line repeats?	Order lines within batch	0 duplicate line keys	Data steward	Investigate repeated keys
+Consistency	Product and store keys resolve?	Trusted order lines	0 unmatched trusted references	Reference-data owner	Exclude affected lines
+Timeliness	Reporting ready by 08:00 next day?	Daily batch; agreed time zone	0 late batches	Operations owner	Mark reporting stale
+Reconciliation	Source and published results tie out?	Daily batch; source to report	0 unexplained differences	Finance owner	Hold publication
+
+Before adopting these proposals, name the expected files and required fields, identify the agreed product and store reference data, specify the reporting time zone, and replace role names with actual owners. Microsoft’s data-quality guidance describes dimensions and thresholds; its Fabric warehouse guidance recommends comparing stored totals with expected values. ([learn.microsoft.com](https://learn.microsoft.com/en-us/purview/unified-catalog-reports-data-quality-health?utm_source=openai))
+
+Verified course plan date: 2026-10-22

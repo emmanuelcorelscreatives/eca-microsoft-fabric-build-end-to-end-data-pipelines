@@ -1,0 +1,11 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 66: Milestone 6: Block an Invalid Batch
+Resource: Deliberately defective orders batch
+Purpose: A small synthetic input for testing the positive-quantity publication gate.
+
+Save as orders.csv and upload to Files/incoming/orders/batch_id=LAB_BAD_066/orders.csv.
+order_line_id,order_id,product_id,store_id,order_date,quantity,unit_price,status
+OL6601,O6601,P01,S01,2026-10-20,2,12.50,COMPLETE
+OL6602,O6602,P01,S01,2026-10-20,-2,12.50,COMPLETE
+Expected rule calculation: exactly one order line has quantity at or below zero; its identifier is OL6602. This is an expected calculation, not a recorded pipeline result.
+
+Verified course plan date: 2026-10-22

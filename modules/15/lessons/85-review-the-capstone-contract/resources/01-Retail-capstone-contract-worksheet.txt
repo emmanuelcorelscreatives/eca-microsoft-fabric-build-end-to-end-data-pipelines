@@ -1,0 +1,50 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 85: Review the Capstone Contract
+Resource: Retail capstone contract worksheet
+Purpose: Record agreed capstone expectations and link each requirement to evidence without treating planned outcomes as completed runs.
+
+INPUTS
+Source | Actual landing location | Format | Required columns | Source owner | If absent, batch outcome
+[enter each source] | [enter actual location] | [enter format] | [enter required columns] | [enter actual owner] | [enter agreed outcome]
+
+BATCHES
+Actual batch ID | Expected sources | Case | Expected processing outcome | Gold publication allowed? | Evidence reference
+[enter actual batch ID] | [enter source set] | Complete | [enter agreed outcome] | [enter decision] | [enter actual reference]
+[enter actual batch ID] | [enter source set] | Missing input | Incomplete; record missing source | No | [enter actual reference]
+[enter actual batch ID] | [enter source set] | Malformed records | Record rejects and quality result; apply agreed gate | [enter decision] | [enter actual reference]
+[enter actual batch ID] | [enter source set] | Controlled activity failure | Record failed activity; do not misstate publication | No | [enter actual reference]
+Replay check | [enter processed batch ID] | Duplicate attempt | No second set of trusted rows | No repeat publication | [enter actual reference]
+
+OUTPUTS
+Reporting result | Actual table name | One-row grain | Key | Measure definition | Refresh date field
+Daily sales | [enter actual name] | [enter agreed grain] | [enter key] | [enter definition] | [enter field]
+Product performance | [enter actual name] | [enter agreed grain] | [enter key] | [enter definition] | [enter field]
+Store performance | [enter actual name] | [enter agreed grain] | [enter key] | [enter definition] | [enter field]
+Validated order-line table: [enter actual name]. Rejected-record output: [enter actual name]. Quality-results location: [enter actual name]. Run-control location: [enter actual name].
+
+CONTROLS
+Rule | What is measured | Result location | Threshold or decision | Blocks gold?
+Required sources present | [enter expected versus arrived] | [enter location] | [enter decision] | [yes/no]
+Required columns and types | [enter check] | [enter location] | [enter decision] | [yes/no]
+Missing keys and invalid dates | [enter counts] | [enter location] | [enter decision] | [yes/no]
+Negative quantities and duplicate order lines | [enter counts] | [enter location] | [enter decision] | [yes/no]
+Source, valid, and rejected row reconciliation | [enter comparison] | [enter location] | [enter decision] | [yes/no]
+Order and sales amount reconciliation | [enter comparison] | [enter location] | [enter decision] | [yes/no]
+Schedule frequency: [enter actual setting or documented simulation]. Time zone: [enter]. Start: [enter]. End: [enter]. Expected batch time: [enter]. Late after: [enter]. Replay identifier: [enter]. Completion record: [enter].
+
+EVIDENCE
+Requirement | Owner | Artifact or item | Actual run or batch reference | Review state
+Workspace architecture and inventory | [enter] | [enter] | [enter] | Needs evidence
+Landing inventory and transformation outputs | [enter] | [enter] | [enter] | Needs evidence
+Table dictionary and grains | [enter] | [enter] | [enter] | Needs evidence
+Schedule and replay control | [enter] | [enter] | [enter] | Needs evidence
+Quality results and publication gate | [enter] | [enter] | [enter] | Needs evidence
+Successful, incomplete, and failed run records | [enter] | [enter] | [enter] | Needs evidence
+Run-status view, access matrix, and failure runbook | [enter] | [enter] | [enter] | Needs evidence
+
+SCORING AND RELEASE
+Architecture and workspace design: 15%. Ingestion and transformation: 25%. Orchestration and scheduling: 20%. Quality and operational state: 20%. Monitoring, access, and handover: 20%. Suggested overall standard: 70%.
+Release blockers requiring resolution regardless of score: silent bad-batch publication; unresolved duplicate processing; missing failure handover path. For each open blocker, record its owner and next action. Do not mark evidence ready until its actual item, record, or run can be identified.
+
+Microsoft Fabric interface references: lakehouse explorer ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-engineering/navigate-lakehouse-explorer?utm_source=openai)); pipeline scheduling ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-runs?utm_source=openai)); pipeline run details ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/monitoring-hub-pipeline-runs?utm_source=openai)); Dataflow Gen2 refresh history ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-monitor?utm_source=openai)).
+
+Verified course plan date: 2026-10-22

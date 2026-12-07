@@ -1,0 +1,20 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 77: Notify and Escalate
+Resource: Missed-window notification worksheet
+Purpose: Fill in an actionable notification and its acknowledgement and escalation commitments for an actual batch.
+
+Subject: [severity] | [pipeline or service] | [batch ID] | [missed deadline and time zone]
+Observed at: [time and time zone]
+Run status and failed stage: [copy confirmed facts; say 'in progress' if not failed]
+Impact: [which trusted output is unavailable; which batch reporting still uses]
+Owner: [named on-call person]
+Evidence: Fabric Monitoring hub > [pipeline name] > [run ID]; [quality-result reference, if applicable]
+Next action: [specific investigation or decision]; [publication restriction, if applicable]
+Acknowledge by: [time and time zone]. Reply with name, action, and next update time.
+If unacknowledged: At [time], contact [named backup] and inform [service owner].
+If no accepted recovery plan: At [time], [service owner] contacts [reporting lead] with impact and next update time.
+Updates: [confirmed status, finding, current owner, next update time]
+Close after: [verify expected reporting output] and [tell affected people which batch is available].
+
+Practice scenario only: Batch R-042 misses an 08:00 Eastern publishing window because its quality gate fails. The example plan requests acknowledgement by 08:15 Eastern, contacts a backup if nobody acknowledges, and escalates an unaccepted recovery plan at 08:30 Eastern. Replace every example time, role, and placeholder before using the worksheet for a real run.
+
+Verified course plan date: 2026-10-22

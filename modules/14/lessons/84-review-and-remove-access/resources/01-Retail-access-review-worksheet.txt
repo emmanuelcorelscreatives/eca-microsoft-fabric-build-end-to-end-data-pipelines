@@ -1,0 +1,20 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 84: Review and Remove Access
+Resource: Retail access-review worksheet
+Purpose: Record access decisions, cleanup, evidence, and task-level retests without storing secrets.
+
+Review date: ______  Reviewer: ______  Workspace owner: ______
+
+For each persona and task, make a separate row with these fields:
+Persona | Authorized test identity or group | Workspace or item | Required task or unnecessary task | Intended outcome | Access route: workspace role, group, direct item grant, link, or connection | Assignment observed | Assignment owner | Dependency check | Decision: keep, reduce, remove, or pending | Approver | Action taken and time | Fresh-sign-in or retest time | Observed task outcome: succeeded, denied, unexpected, or not tested | Evidence reference | Follow-up owner and date
+
+Engineer: required development-pipeline task: ______; unnecessary task: ______.
+Operator: required run-review task: ______; unnecessary task: ______.
+Analyst: required reporting task: ______; unnecessary raw-data task: ______.
+
+Before removal: confirm the exact identity or group, assignment owner, approved decision, dependent items, and an appropriate remaining workspace administrator. For connection deletion, check other dependent items separately. For source-side test credentials, request confirmation from the source owner; never store the secret in this worksheet.
+
+Completion check: every required task has an observed result or a named pending retest; every unnecessary task has an observed denial or a named pending retest. Record both the cleanup action and its separate task-level verification. Sanitize exported evidence before sharing it.
+
+Separate 55-minute practice: 10 minutes on personas and tasks; 15 on workspace and group assignments; 15 on item links and connection access; 10 on approved cleanup and retests; 5 on the evidence record.
+
+Verified course plan date: 2026-10-22

@@ -1,0 +1,12 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 20: Upload and Copy into the Landing Zone
+Resource: Landing check
+Purpose: A short check to use after the manual upload.
+
+□ The local file is named orders_sample.csv, not orders_sample.csv.txt.
+□ The intended lakehouse and raw-orders folder are selected.
+□ The upload has finished.
+□ orders_sample.csv appears under Files/bronze/orders, or under the raw-orders folder used in your lab.
+□ Opening the file shows the expected header and sample records.
+□ No table creation is assumed from the file upload.
+
+Verified course plan date: 2026-10-22

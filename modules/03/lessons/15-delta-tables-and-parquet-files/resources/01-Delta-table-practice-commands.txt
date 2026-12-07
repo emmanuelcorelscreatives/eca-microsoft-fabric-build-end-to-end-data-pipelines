@@ -1,0 +1,18 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 15: Delta Tables and Parquet Files
+Resource: Delta table practice commands
+Purpose: A runnable sequence for the lesson’s Spark notebook demonstration.
+
+Use a Spark notebook with your lab lakehouse pinned as the default. Choose an unused table name and run each statement in its own Spark SQL cell, once, in this order:
+
+CREATE TABLE retail_delta_demo (order_id INT, status STRING, amount DECIMAL(10,2)) USING DELTA;
+DESCRIBE TABLE retail_delta_demo;
+INSERT INTO retail_delta_demo VALUES (101, 'pending', 29.90), (102, 'pending', 41.50);
+SELECT order_id, status, amount FROM retail_delta_demo ORDER BY order_id;
+UPDATE retail_delta_demo SET status = 'complete' WHERE order_id = 101;
+SELECT order_id, status, amount FROM retail_delta_demo ORDER BY order_id;
+DESCRIBE HISTORY retail_delta_demo;
+DESCRIBE DETAIL retail_delta_demo;
+
+The default lakehouse determines where an unqualified Spark table name resolves. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-engineering/lakehouse-notebook-explore?utm_source=openai)) Fabric notebooks support Spark SQL cells. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/author-execute-notebook?WT.mc_id=DP-MVP-5004032&utm_source=openai))
+
+Verified course plan date: 2026-10-22

@@ -1,0 +1,3 @@
+order_id,order_date,store_id,status
+O1001,2026-10-20,S01,Completed
+O1002,2026-10-20,S02,Completed

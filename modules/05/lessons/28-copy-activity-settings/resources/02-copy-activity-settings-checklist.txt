@@ -1,0 +1,12 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 28: Copy Activity Settings
+Resource: copy-activity-settings-checklist
+Purpose: A compact record of the choices made in this lesson.
+
+Source: Lakehouse Files; select one file, landing/orders/demo01/orders_copy_demo.csv, rather than a whole folder. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/connector-lakehouse-copy-activity))
+Format: DelimitedText; comma delimiter; UTF-8; First row as header selected. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-factory/format-delimited-text?utm_source=openai))
+Destination: Lakehouse Tables; orders_copy_demo; Table action Overwrite for this dedicated practice table. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/connector-lakehouse-copy-activity))
+Mapping: Import schemas; review all six source-to-destination pairs and displayed types. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/copy-data-activity))
+Settings: Fault tolerance off; Data consistency verification on; Enable logging on; review any required log-location controls. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/copy-data-activity))
+Run review: Record actual status, rows read, rows copied, rows skipped, and any error details. Compare them with the file's three data rows; inspect the resulting table if the run succeeds. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/monitor-copy-activity?utm_source=openai))
+
+Verified course plan date: 2026-10-22

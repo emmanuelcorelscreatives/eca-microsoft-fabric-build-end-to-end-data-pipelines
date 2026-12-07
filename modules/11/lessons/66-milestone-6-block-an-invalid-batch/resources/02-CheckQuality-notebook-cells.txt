@@ -1,0 +1,68 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 66: Milestone 6: Block an Invalid Batch
+Resource: CheckQuality notebook cells
+Purpose: Write the batch-specific quality record and return a fail-closed publication decision.
+
+Prerequisites: attach the retail lakehouse as this notebook's default lakehouse. Use the dedicated lesson66_quality_results Delta table defined below in a disposable lab; do not reuse lesson 65’s table or the capstone check contract. Resolve the unqualified name against the intended lab lakehouse. Use one run at a time and a fresh approved lab batch ID; this demonstration does not implement atomic run ownership. The pipeline's CopyOrders activity must land orders.csv at Files/bronze/orders/batch_id=<batch_id>/orders.csv. Run this notebook through its pipeline Notebook activity; keep its exit call in a separate final cell.
+
+PARAMETER CELL — mark as parameters:
+batch_id = 'LAB_BAD_066'
+
+QUALITY-RESULT CELL:
+import re
+from pyspark.sql import functions as F
+
+if not re.fullmatch(r"[A-Za-z0-9_-]+", batch_id):
+    raise ValueError("Use a simple approved lab batch identifier")
+spark.sql("""CREATE TABLE IF NOT EXISTS lesson66_quality_results (
+    rule_name STRING, batch_id STRING, severity STRING, affected_count BIGINT,
+    sample_reference STRING, status STRING
+) USING DELTA""")
+
+path = f'Files/bronze/orders/batch_id={batch_id}/orders.csv'
+orders = spark.read.option('header', True).csv(path)
+results = spark.table('lesson66_quality_results')
+existing = results.filter(F.col('batch_id') == batch_id).count()
+if existing != 0:
+    raise ValueError('Use a new batch_id: a quality record already exists')
+
+if not {'quantity', 'order_line_id'} <= set(orders.columns) or not orders.take(1):
+    raise ValueError("Missing required fields or no records; do not publish")
+# Invalid and overflowing integer strings become null, even in ANSI mode.
+quantity = F.expr('try_cast(quantity AS INT)')
+bad = orders.filter(quantity.isNull() | (quantity <= 0))
+affected = bad.count()
+sample = bad.select('order_line_id').orderBy('order_line_id').limit(1).collect()
+sample_reference = f'order_line_id={sample[0][0]}' if sample else ''
+record = [(
+    'POSITIVE_QUANTITY', batch_id, 'BLOCKING', affected,
+    sample_reference, 'FAIL' if affected > 0 else 'PASS'
+)]
+spark.createDataFrame(
+    record,
+    schema='rule_name STRING, batch_id STRING, severity STRING, affected_count LONG, sample_reference STRING, status STRING'
+).write.mode('append').saveAsTable('lesson66_quality_results')
+
+GATE-DECISION CELL:
+def decide(rows):
+    # Exactly one final record for this single-rule lab; check explicit values.
+    if len(rows) != 1:
+        return 'BLOCK'
+    rule, severity, affected, status = rows[0]
+    if (rule, severity, affected, status) == ('POSITIVE_QUANTITY', 'BLOCKING', 0, 'PASS'):
+        return 'PASS'
+    return 'BLOCK'
+
+rows = (spark.table('lesson66_quality_results')
+        .filter(F.col('batch_id') == batch_id)
+        .select('rule_name', 'severity', 'affected_count', 'status')
+        .take(2))
+decision = decide(rows)
+
+FINAL, SEPARATE CELL:
+notebookutils.notebook.exit(decision)
+
+In the pipeline, use this If Condition expression:
+@equals(activity('CheckQuality').output.result.exitValue, 'PASS')
+True branch: PublishGold. False branch: Fail, error code QUALITY_BLOCK, message 'Quality gate blocked publication for batch'. Verify the actual output field in your Notebook activity. The If Condition must have an on-success dependency on CheckQuality. Notebook or expression errors must stop publication, and PublishGold must have no bypass path.
+
+Verified course plan date: 2026-10-22

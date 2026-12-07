@@ -1,0 +1,38 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 39: Derived Business Columns
+Resource: retail-derived-columns-rules.txt
+Purpose: Reusable case-study rules, Power Query expressions, and four-row check for the enriched order-line query.
+
+Input grain: one validated order line identified by OrderID and LineID.
+Required typed inputs: OrderDate (date); Quantity, UnitPrice, and DiscountRate (numbers); IsCancelled and IsReturned (logical values). DiscountRate is a fraction from 0 through 1. Contradictory status flags and invalid inputs are resolved in validation before these calculations.
+
+LineAmount — price before discount or status treatment; round to two decimal places, away from zero:
+Number.RoundAwayFromZero([Quantity] * [UnitPrice], 2)
+
+OrderStatus — use the validated flags; cancellation takes precedence in the expression:
+if [IsCancelled] = true then "Cancelled" else if [IsReturned] = true then "Returned" else "Completed"
+
+NetAmount — completed: positive discounted amount; cancelled: zero; returned: negative discounted amount. Round the discounted amount to two decimal places before applying the return sign:
+if [OrderStatus] = "Cancelled" then 0 else if [OrderStatus] = "Returned" then -Number.RoundAwayFromZero([LineAmount] * (1 - [DiscountRate]), 2) else Number.RoundAwayFromZero([LineAmount] * (1 - [DiscountRate]), 2)
+
+ReportingDate — use the original order date for every status, including a return:
+Date.From([OrderDate])
+
+Example inputs (OrderID | LineID | OrderDate | Quantity | UnitPrice | DiscountRate | IsCancelled | IsReturned):
+A1001 | 1 | 2026-10-20 | 2 | 19.95 | 0.10 | false | false
+A1002 | 1 | 2026-10-20 | 1 | 12.00 | 0 | true | false
+A1003 | 1 | 2026-10-20 | 1 | 25.00 | 0.20 | false | true
+A1004 | 1 | 2026-10-21 | 3 | 4.50 | 0 | false | false
+
+Expected derived values (OrderID | LineAmount | OrderStatus | NetAmount | ReportingDate):
+A1001 | 39.90 | Completed | 35.91 | 2026-10-20
+A1002 | 12.00 | Cancelled | 0 | 2026-10-20
+A1003 | 25.00 | Returned | -20.00 | 2026-10-20
+A1004 | 13.50 | Completed | 13.50 | 2026-10-21
+
+This function rounds away from zero whenever a discarded digit is nonzero, not only on midpoint ties (1.231 becomes 1.24). Do not use the Completed-only reporting total as the all-status net total: for these rows those amounts are 49.41 and 29.41 respectively.
+
+Power Query may display a numeric trailing zero differently; compare numeric values and types, not display padding. The return-date treatment is a case-study business decision, not a claim about when the return occurred.
+
+Official product references: Dataflow Gen2 uses the Power Query editor and its Add column > Custom column action. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/tutorial-end-to-end-dataflow?utm_source=openai)) The custom-column dialog accepts a formula and, in Power Query Online, a data type; the resulting calculation becomes an applied step. ([learn.microsoft.com](https://learn.microsoft.com/power-query/add-custom-column?utm_source=openai)) Number.RoundAwayFromZero accepts an optional count of decimal digits. ([learn.microsoft.com](https://learn.microsoft.com/en-us/powerquery-m/number-roundawayfromzero?utm_source=openai)) Power Query conditional expressions use if, then, and else. ([learn.microsoft.com](https://learn.microsoft.com/en-us/powerquery-m/m-spec-conditionals?utm_source=openai)) Date.From returns an existing date value as a date. ([learn.microsoft.com](https://learn.microsoft.com/en-us/powerquery-m/date-from?utm_source=openai))
+
+Verified course plan date: 2026-10-22

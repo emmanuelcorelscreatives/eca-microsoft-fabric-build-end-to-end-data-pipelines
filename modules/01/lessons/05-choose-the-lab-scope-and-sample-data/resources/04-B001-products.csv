@@ -1,0 +1,10 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 5: Choose the Lab Scope and Sample Data
+Resource: B001/products.csv
+Purpose: Synthetic product reference list used to recognize B002's unknown product.
+
+product_id,product_name,category
+P10,Notebook,Stationery
+P20,Pen Set,Stationery
+
+
+Verified course plan date: 2026-10-22

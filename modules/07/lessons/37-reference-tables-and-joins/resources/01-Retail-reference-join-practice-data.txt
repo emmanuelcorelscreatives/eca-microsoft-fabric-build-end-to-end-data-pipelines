@@ -1,0 +1,36 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 37: Reference Tables and Joins
+Resource: Retail reference join practice data
+Purpose: Three small, reproducible Power Query queries for practicing product and store lookups.
+
+In a separate Dataflow Gen2 item, use Get data > Blank query for each named query. Open View > Advanced Editor, replace its contents with the matching snippet, and select Done. Microsoft documents Blank query and the Advanced Editor for this workflow. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/get-data-dataflow-gen2?utm_source=openai))
+
+ValidatedOrderLines:
+#table(
+    type table [OrderLineID = text, ProductID = text, StoreID = text],
+    {
+        {"L1001", "P10", "S1"},
+        {"L1002", "P20", "S2"},
+        {"L1003", "P99", "S1"},
+        {"L1004", "P10", "S9"}
+    }
+)
+
+Products:
+#table(
+    type table [ProductID = text, ProductName = text],
+    {
+        {"P10", "Travel Mug"},
+        {"P20", "Notebook"}
+    }
+)
+
+Stores:
+#table(
+    type table [StoreID = text, StoreName = text],
+    {
+        {"S1", "Downtown"},
+        {"S2", "Airport"}
+    }
+)
+
+Verified course plan date: 2026-10-22

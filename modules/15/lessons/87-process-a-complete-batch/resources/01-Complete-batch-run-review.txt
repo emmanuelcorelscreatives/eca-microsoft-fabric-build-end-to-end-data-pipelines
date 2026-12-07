@@ -1,0 +1,31 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 87: Process a Complete Batch
+Resource: Complete-batch run review
+Purpose: Capture one batch’s execution, data checks, and publication evidence in a reusable operator record.
+
+Batch identifier: ______
+Reporting date: ______
+Expected source files and paths: ______
+Expected source order-line count: ______
+Pipeline item and workspace: ______
+Run ID: ______
+Run parameters, including source and destination: ______
+Run start / end / displayed time zone: ______
+Required activity outcomes: landing ______; transformation ______; quality gate ______; gold publication ______; final control update ______
+Dataflow item / matching refresh reference / start / end / status: ______
+Stored source order lines: ______; silver order lines: ______; rejected order lines: ______
+Source = silver + rejected, subject to documented exclusions? ______
+Quality-rule outcome and control-record reference: ______
+Gold daily sales rows and checked grain: ______
+Gold product performance rows and checked grain: ______
+Gold store performance rows and checked grain: ______
+Eligible silver net amount: ______
+Comparable daily / product / store gold net amounts: ______ / ______ / ______
+Business-rule, currency, or rounding differences explained: ______
+Gold refresh markers and control publication time: ______
+Lineage items inspected: ______
+Links or locations of run details, query results, and inventory: ______
+Conclusion, written only after checks agree: ______
+
+In Fabric, an on-demand pipeline run starts with 'Run' in the pipeline editor, and its 'Output' tab shows progress. The legacy Monitoring hub exposes the run ID, activity outcomes, and activity input and output links. Dataflow Gen2 'Recent runs' provides separate refresh timing and activity details. A lakehouse 'SQL analytics endpoint' supports read-only queries; its metadata can be refreshed from the Explorer toolbar. Workspace 'Lineage' shows item relationships rather than a per-batch proof. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-runs?utm_source=openai))
+
+Verified course plan date: 2026-10-22

@@ -1,0 +1,17 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 16: Medallion Zones for the Case Study
+Resource: Retail medallion placement worksheet
+Purpose: Paste this tab-separated design map into a blank Excel worksheet to follow the demonstration and adapt the planned locations and conditions.
+
+Zone	Fabric item	Surface	Planned data	Entry condition	Exit condition
+Bronze	RetailBronze	Files	Files/orders/<batch_id>/	Source file received with identifiable batch	Original retained; file readable; source and batch identifiable
+Bronze	RetailBronze	Files	Files/products/<batch_id>/	Source file received with identifiable batch	Original retained; file readable; source and batch identifiable
+Bronze	RetailBronze	Files	Files/stores/<batch_id>/	Source file received with identifiable batch	Original retained; file readable; source and batch identifiable
+Silver	RetailSilver	Tables	validated_order_lines	Parsed from an identified bronze batch	Accepted under documented checks, with source batch traceable
+Silver	RetailSilver	Tables	products_reference	Parsed from an identified bronze batch	Accepted under documented checks, with source batch traceable
+Silver	RetailSilver	Tables	stores_reference	Parsed from an identified bronze batch	Accepted under documented checks, with source batch traceable
+Silver	RetailSilver	Tables	rejected_records	Unaccepted record from an identified batch	Investigation only; never a gold sales input
+Gold	RetailGold	Tables	daily_sales — sales by reporting day	Built from accepted silver records for an eligible batch	Reporting grain and batch identified; ready for review
+Gold	RetailGold	Tables	product_performance — sales by product and reporting period	Built from accepted silver records for an eligible batch	Reporting grain and batch identified; ready for review
+Gold	RetailGold	Tables	store_performance — sales by store and reporting period	Built from accepted silver records for an eligible batch	Reporting grain and batch identified; ready for review
+
+Verified course plan date: 2026-10-22

@@ -1,0 +1,12 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 12: Milestone 1: Build the Empty Solution
+Resource: Milestone 1 practice plan
+Purpose: A separate 45-minute exercise and evidence check.
+
+10 minutes: Create or confirm an authorized training development workspace. Record its exact name.
+10 minutes: Check Workspace settings and Manage access. Record the actual capacity route, contact, and confirmed roles.
+15 minutes: Complete retail_solution_register.txt, including item purposes, intended owners, statuses, and lifecycle responsibilities.
+10 minutes: Compare every confirmed register entry with the Fabric workspace. Save the register in the project's approved handover location.
+Decision check: A planned item is not an existing item. An access request is not a granted workspace role.
+Official product references: Microsoft Learn, Create a workspace ([learn.microsoft.com](https://learn.microsoft.com/mt-mt/fabric/fundamentals/create-workspaces?utm_source=openai)); Create a Microsoft Fabric Workspace ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/database/sql/tutorial-create-workspace?utm_source=openai)); Workspaces in Microsoft Fabric and Power BI ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/fundamentals/workspaces?utm_source=openai)); Give users access to workspaces ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/fundamentals/give-access-workspaces?utm_source=openai)); Permission model ([learn.microsoft.com](https://learn.microsoft.com/fabric/security/permission-model?utm_source=openai)).
+
+Verified course plan date: 2026-10-22

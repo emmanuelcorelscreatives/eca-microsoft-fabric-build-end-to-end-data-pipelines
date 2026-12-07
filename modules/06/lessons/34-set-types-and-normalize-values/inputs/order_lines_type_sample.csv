@@ -1,0 +1,6 @@
+OrderID;OrderDate;Quantity;UnitPrice;Category;StoreCode
+A101;22/10/2026;2;12,50;" apparel ";" s01 "
+A102;23/10/2026;3;8,00;APPAREL;S02
+A103;24/10/2026;two;10,00;" Home ";" S01 "
+A104;25/10/2026;1;4,75;home;S03
+A105;26/10/2026;4;6,20;" app ";S02

@@ -1,0 +1,12 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 33: Power Query Transformations
+Resource: Retail shaping practice data
+Purpose: Provides exact synthetic values for reproducing the Enter data demonstration.
+
+Enter these columns and rows in a separate Power Query practice query. Empty footer fields are blank cells.
+record_type,order_ref,product_detail,tag_a,tag_b,fulfillment,quantity
+ORDER,R-101,P10|Canvas Tote,Web,Chkout,HOME,2
+ORDER,R-102,P11|Ceramic Mug,Store,Register,PICKUP,1
+ORDER,R-103,P12|Notebook,Web,Chkout,HOME,3
+FOOTER,,,,,,
+
+Verified course plan date: 2026-10-22

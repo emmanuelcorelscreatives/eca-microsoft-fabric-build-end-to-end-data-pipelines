@@ -1,0 +1,7 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 32: Connect to the Landing Data
+Resource: Source preview check
+Purpose: A compact record of what to inspect before transforming the query.
+
+Record the source item or filename. Confirm that the CSV delimiter produces six columns. Check whether the first file row became headers rather than an order. Compare the visible records with the source file. Note each displayed column type, especially the treatment of order_id and its leading zeros. Record concerns without changing types during this lesson. Microsoft documents file upload and lakehouse connection as Dataflow Gen2 source routes, and documents automatic header and type detection for unstructured sources. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/get-data-dataflow-gen2?utm_source=openai))
+
+Verified course plan date: 2026-10-22

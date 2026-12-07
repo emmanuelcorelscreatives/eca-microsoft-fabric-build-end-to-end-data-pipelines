@@ -1,0 +1,10 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 37: Reference Tables and Joins
+Resource: Reference lookup inspection
+Purpose: A compact guide to repeating the two lookups and checking missing references.
+
+1. Declare the pairs: order ProductID ↔ Products ProductID; order StoreID ↔ Stores StoreID. Check that the columns in each pair have the same data type. ([learn.microsoft.com](https://learn.microsoft.com/en-us/power-query/merge-queries-overview?utm_source=openai))
+2. Merge order lines with Products using Left outer. Expand ProductName, retaining the original ProductID. Merge that result with Stores using Left outer; expand StoreName and retain StoreID. A merge adds a nested column that you can expand. ([learn.microsoft.com](https://learn.microsoft.com/en-us/power-query/merge-queries-overview?utm_source=openai))
+3. Inspect both names beside their keys. In this sample, P99 has no product name and S9 has no store name; the order lines remain available because the order lines are on the left of each Left outer merge. ([learn.microsoft.com](https://learn.microsoft.com/en-us/power-query/merge-queries-overview?utm_source=openai))
+4. For focused inspection, merge the original order lines with Products using Left anti, then separately with Stores using Left anti. Each result retains only order lines without a match in that reference query. ([learn.microsoft.com](https://learn.microsoft.com/en-us/power-query/merge-queries-overview?utm_source=openai))
+
+Verified course plan date: 2026-10-22

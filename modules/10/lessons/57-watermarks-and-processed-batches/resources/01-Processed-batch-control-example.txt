@@ -1,0 +1,43 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 57: Watermarks and Processed Batches
+Resource: Processed-batch control example
+Purpose: Copyable Warehouse statements and Fabric pipeline expressions for the batch-level duplicate check.
+
+Run once in the project's Fabric Warehouse SQL query editor:
+
+CREATE TABLE dbo.ProcessedBatch (
+    SourceName varchar(100) NOT NULL,
+    BatchId varchar(80) NOT NULL,
+    Status varchar(20) NOT NULL,
+    CompletedAt datetime2(6) NOT NULL
+);
+
+Seed only the demonstration's already-completed batch; do not use this seed to represent a real order publication:
+
+INSERT INTO dbo.ProcessedBatch (SourceName, BatchId, Status, CompletedAt)
+VALUES ('retail_orders', 'B-101', 'Succeeded', SYSUTCDATETIME());
+
+Inspect a batch in the Warehouse editor; substitute B-102 when needed:
+
+SELECT COUNT(*) AS ProcessedCount
+FROM dbo.ProcessedBatch
+WHERE SourceName = 'retail_orders'
+  AND BatchId = 'B-101'
+  AND Status = 'Succeeded';
+
+Pipeline parameter: batchId, string. Lookup activity name: CheckProcessedBatch. Set its Warehouse query using Add dynamic content:
+
+@concat('SELECT COUNT(*) AS ProcessedCount FROM dbo.ProcessedBatch WHERE SourceName = ''retail_orders'' AND BatchId = ''', pipeline().parameters.batchId, ''' AND Status = ''Succeeded''')
+
+If Condition activity name: IsNewBatch. Set its Activities expression to:
+
+@equals(int(activity('CheckProcessedBatch').output.firstRow.ProcessedCount), 0)
+
+Put trusted-output writes only in True. Leave False without a trusted-output write. On the successful path after the last trusted-output activity, add a Warehouse Script activity named MarkBatchSucceeded. Select NonQuery and use Add dynamic content for its script:
+
+@concat('INSERT INTO dbo.ProcessedBatch (SourceName, BatchId, Status, CompletedAt) VALUES (''retail_orders'', ''', pipeline().parameters.batchId, ''', ''Succeeded'', SYSUTCDATETIME())')
+
+Use controlled, validated batch IDs in these SQL-building expressions. Test B-101, then B-102 with prepared input, then repeat B-102. Inspect actual lookup output, branch choice, trusted-output activities, and the control table after each relevant run. If publication fails before the completion insert, inspect the destination before retrying.
+
+Microsoft documentation for these controls: Warehouse SQL editor and supported table types ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-warehouse/sql-query-editor?utm_source=openai)); Fabric Lookup output and Warehouse support ([learn.microsoft.com](https://learn.microsoft.com/en-ca/fabric/data-factory/lookup-activity?utm_source=openai)); pipeline expressions and If Condition branches ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/expression-language?utm_source=openai)); Warehouse Script NonQuery ([learn.microsoft.com](https://learn.microsoft.com/en-gb/fabric/data-factory/script-activity?utm_source=openai)).
+
+Verified course plan date: 2026-10-22

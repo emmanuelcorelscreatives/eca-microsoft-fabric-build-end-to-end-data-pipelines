@@ -1,0 +1,12 @@
+{
+  "batch_id": "demo_incomplete_01",
+  "source_path": "Files/landing/orders/batch=demo_incomplete_01",
+  "quarantine_path": "Files/quarantine/orders/batch=demo_incomplete_01",
+  "expected_files": ["orders.csv", "stores.csv"],
+  "received_files": ["orders.csv"],
+  "missing_files": ["stores.csv"],
+  "reason": "Required stores.csv file is missing",
+  "status": "AWAITING_COPY_CONFIRMATION",
+  "pipeline_run_id": null,
+  "measured_row_counts": null
+}

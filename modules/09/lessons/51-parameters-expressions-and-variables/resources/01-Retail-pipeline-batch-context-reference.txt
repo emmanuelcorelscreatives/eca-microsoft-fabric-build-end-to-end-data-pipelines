@@ -1,0 +1,31 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 51: Parameters, Expressions and Variables
+Resource: Retail pipeline batch-context reference
+Purpose: Keep the example inputs, expressions, and checks together while editing the pipeline.
+
+Pipeline parameters, all String:
+RunDate = 2026-10-20
+BatchId = orders-20261020-01
+SourceFolder = source/orders
+LandingRoot = bronze/orders
+
+These sample folders are relative to the selected lakehouse Files root. Replace them with the corresponding folders in your lab. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/parameters))
+
+Pipeline variables, both String:
+LandingBatchPath = initially empty
+BatchContext = initially empty
+
+BuildLandingPath — Set Variable, Pipeline variable: LandingBatchPath
+@concat(pipeline().parameters.LandingRoot, '/run_date=', pipeline().parameters.RunDate, '/batch_id=', pipeline().parameters.BatchId, '/')
+Expected string for the sample inputs: bronze/orders/run_date=2026-10-20/batch_id=orders-20261020-01/
+
+BuildBatchContext — Set Variable, Pipeline variable: BatchContext
+@concat('batch=', pipeline().parameters.BatchId, '; date=', pipeline().parameters.RunDate, '; source=', pipeline().parameters.SourceFolder, '; landing=', variables('LandingBatchPath'))
+
+Existing Copy activity:
+Source File path: @pipeline().parameters.SourceFolder
+Destination Root folder: Files
+Destination File path: @variables('LandingBatchPath')
+
+Order: BuildLandingPath → BuildBatchContext → Copy. Set a variable before an activity reads it. Use Evaluate expression to check sample values and formatting; an evaluated expression is not evidence that Copy moved a file. Parameters remain fixed within a run, while Set Variable can assign a variable during that run. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/set-variable-activity))
+
+Verified course plan date: 2026-10-22

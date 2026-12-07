@@ -1,0 +1,68 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 65: Quality Results as Data
+Resource: Quality results notebook cells
+Purpose: Copyable Spark SQL for the demonstrated lakehouse check and write. Fabric documentation supports attached default lakehouses, Spark SQL notebook cells, Delta tables, and Delta MERGE writes. ([learn.microsoft.com](https://learn.microsoft.com/fabric/data-engineering/lakehouse-notebook-explore?utm_source=openai))
+
+Run these cells in order in one Fabric Spark notebook with an isolated schema-enabled lab lakehouse pinned as the default. The dedicated dbo.lesson65_quality_results table is not the milestone table in lesson 66 or the run-specific quality contract used in lessons 71 and 86. The schemas and status values differ; do not point these cells at either downstream table.
+
+Cell 1 — create the durable table without replacing existing rows:
+%%sql
+CREATE TABLE IF NOT EXISTS dbo.lesson65_quality_results (
+  run_id STRING,
+  batch_id STRING,
+  rule_name STRING,
+  severity STRING,
+  issue_count BIGINT,
+  sample_reference STRING,
+  status STRING
+) USING DELTA
+
+Cell 2 — create two synthetic source rows:
+%%sql
+CREATE OR REPLACE TEMP VIEW demo_orders AS
+SELECT * FROM VALUES
+  ('demo-001', 'row-1', 'O-1001'),
+  ('demo-002', 'row-2', CAST(NULL AS STRING))
+AS v(batch_id, source_row_id, order_id)
+
+Cell 3 — calculate one check result per batch:
+%%sql
+CREATE OR REPLACE TEMP VIEW quality_check_stage AS
+SELECT
+  'demo-run-001' AS run_id,
+  batch_id,
+  'required_order_id' AS rule_name,
+  'critical' AS severity,
+  SUM(CASE WHEN order_id IS NULL THEN 1 ELSE 0 END) AS issue_count,
+  MAX(CASE WHEN order_id IS NULL THEN source_row_id END) AS sample_reference,
+  CASE WHEN SUM(CASE WHEN order_id IS NULL THEN 1 ELSE 0 END) > 0
+    THEN 'FAIL' ELSE 'PASS' END AS status
+FROM demo_orders
+GROUP BY batch_id
+
+Cell 4 — inspect before writing:
+%%sql
+SELECT run_id, batch_id, rule_name, severity, issue_count, sample_reference, status
+FROM quality_check_stage
+ORDER BY batch_id
+
+Cell 5 — insert new results or update the same attempt's results:
+%%sql
+MERGE INTO dbo.lesson65_quality_results AS target
+USING quality_check_stage AS source
+ON target.run_id = source.run_id
+ AND target.batch_id = source.batch_id
+ AND target.rule_name = source.rule_name
+WHEN MATCHED THEN UPDATE SET *
+WHEN NOT MATCHED THEN INSERT *
+
+Cell 6 — inspect the durable rows:
+%%sql
+SELECT run_id, batch_id, rule_name, severity, issue_count, sample_reference, status
+FROM dbo.lesson65_quality_results
+WHERE run_id = 'demo-run-001'
+  AND rule_name = 'required_order_id'
+ORDER BY batch_id
+
+Expected from these two synthetic inputs, subject to confirming the actual execution: demo-001 has PASS, issue_count 0, and a null sample_reference; demo-002 has FAIL, issue_count 1, and sample_reference row-2. Use a new run_id for a genuinely new attempt. The SQL analytics endpoint can read lakehouse Delta tables but cannot perform this write. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint?WT.mc_id=DP-MVP-5004032&utm_source=openai))
+
+Verified course plan date: 2026-10-22

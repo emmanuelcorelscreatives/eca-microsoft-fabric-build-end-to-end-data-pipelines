@@ -1,0 +1,15 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 90: Project 1: Handover the Solution
+Resource: Operator acceptance check
+Purpose: Test whether the submission can be used without relying on its builder.
+
+[ ] The inventory leads to the correct runnable items, or the submission is explicitly labeled as an evidence pack.
+[ ] The landing location, validated and rejected tables, control and quality results, and three gold tables are discoverable.
+[ ] Each gold table has a grain, key, reporting date, source, and measure definition.
+[ ] Complete, incomplete, and failed-then-recovered batches each have identifiable evidence.
+[ ] Failure and recovery have distinct run references; gold publication is stated for each batch.
+[ ] The access matrix records intended and observed access and assigns unresolved differences.
+[ ] The README records inputs, parameters, schedule state, locations, limitations, owners, cost review, escalation, and teardown.
+[ ] The runbook identifies the inspection route, actual thresholds, safe rerun boundary, and post-recovery checks.
+[ ] A receiving operator can locate one batch, explain its state, and identify the permitted next action.
+
+Verified course plan date: 2026-10-22

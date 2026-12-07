@@ -1,0 +1,72 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 69: Capacity and Runtime Signals
+Resource: runtime-signal-investigation.txt
+Purpose: Capture comparable run timings and correlate them with queueing, utilization, and throttling evidence.
+
+RUNTIME SIGNAL INVESTIGATION
+
+RUN IDENTIFICATION
+Workspace:
+Pipeline or item:
+Run ID:
+Batch identifier:
+Trigger or run kind:
+Capacity name:
+
+TIME WINDOW
+Submission time:
+Actual start time:
+End time:
+Observed duration:
+Capacity window checked from:
+Capacity window checked to:
+
+COMPARABLE SUCCESSFUL RUNS
+Comparable run 1 — Run ID:
+Duration:
+Batch notes:
+
+Comparable run 2 — Run ID:
+Duration:
+Batch notes:
+
+Comparable run 3 — Run ID:
+Duration:
+Batch notes:
+
+Ordinary duration pattern:
+Observed duration change:
+Known workload difference, if any:
+
+RUN DETAIL
+Initial state: Queued / Not started / In progress / Other
+Time spent waiting, if visible:
+Activity with the largest timing change:
+Activity status:
+Activity duration:
+Relevant error or output reference:
+
+CAPACITY EVIDENCE
+Utilization pattern during the run:
+Was utilization elevated in the same time window? Yes / No / Unclear
+Was a throttling event present in the same time window? Yes / No / Unclear
+Matching workspace:
+Matching item:
+Matching operation:
+Operation start and end overlap the run? Yes / No / Unclear
+Throttling seconds, if shown:
+Total CUs, if shown:
+Timepoint CUs, if shown:
+Other high-consumption item in the same period:
+
+CONCLUSION
+Choose one:
+[ ] Capacity evidence present
+[ ] Capacity evidence absent in the checked window
+[ ] Evidence inconclusive
+
+Evidence supporting the conclusion:
+
+Handoff details or follow-up owner:
+
+
+Verified course plan date: 2026-10-22

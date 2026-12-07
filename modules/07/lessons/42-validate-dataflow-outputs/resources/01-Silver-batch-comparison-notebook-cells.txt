@@ -1,0 +1,49 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 42: Validate Dataflow Outputs
+Resource: Silver batch comparison notebook cells
+Purpose: Read one landed batch and its silver outputs without changing them. Replace the example path, batch, table names, and column names with those in your lakehouse before running.
+
+Cell 1 — batch and output counts:
+from pyspark.sql import functions as F
+
+batch = "2026-10-21"
+source_path = "Files/bronze/orders/batch_id=2026-10-21/order_lines.csv"
+raw = spark.read.option("header", "true").csv(source_path)
+
+def for_batch(table_name):
+    return spark.table(table_name).where(F.col("batch_id") == batch)
+
+valid = for_batch("silver_valid_orders")
+rejected = for_batch("silver_rejected_orders")
+enriched = for_batch("silver_enriched_orders")
+
+counts = {
+    "source": raw.count(),
+    "valid": valid.count(),
+    "rejected": rejected.count(),
+    "enriched": enriched.count(),
+}
+for label, count in counts.items():
+    print(f"{label}: {count}")
+print("source split:", counts["source"] == counts["valid"] + counts["rejected"])
+print("enrichment preserved rows:", counts["valid"] == counts["enriched"])
+
+Cell 2 — unmatched reference lines:
+products = spark.table("products").select("product_id").distinct()
+stores = spark.table("stores").select("store_id").distinct()
+unmatched_products = valid.join(products, "product_id", "left_anti")
+unmatched_stores = valid.join(stores, "store_id", "left_anti")
+print("unmatched product lines:", unmatched_products.count())
+print("unmatched store lines:", unmatched_stores.count())
+unmatched_products.select("product_id").show(10, truncate=False)
+unmatched_stores.select("store_id").show(10, truncate=False)
+
+Cell 3 — indicative amount totals and reject reasons:
+print("valid line_amount sum:", valid.agg(F.sum("line_amount")).first()[0])
+print("enriched line_amount sum:", enriched.agg(F.sum("line_amount")).first()[0])
+rejected.select("rejection_reason").show(10, truncate=False)
+
+The count equalities above can remain true when one line is dropped and another duplicated. They do not prove per-line routing or enrichment identity. The lesson companion supplies an optional read-only identity reconciliation, requiring a verified physical source-line key preserved by the actual flow; that key is not supplied by these CSV examples. Report this check unavailable if the identity contract is missing, rather than fabricating it.
+
+Count all source files belonging to the batch if your landing uses more than one file. The source-split comparison assumes one valid or rejected output row per source line; adjust it if your reject table has one row per defect. A sum can be null when its table has no rows. Fabric notebook lakehouse paths and default-lakehouse behavior are documented by Microsoft; Spark documents the left-anti join used above. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data?utm_source=openai))
+
+Verified course plan date: 2026-10-22

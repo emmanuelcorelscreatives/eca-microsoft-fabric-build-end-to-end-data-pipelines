@@ -1,0 +1,15 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 86: Build or Finalize the Full Pipeline
+Resource: Capstone pipeline wiring check
+Purpose: Check item references, batch parameters, dependency lines, and state transitions before a full run.
+
+Pipeline inputs: batch_id, run_date, source_folder, landing_folder. Confirm that each existing Copy activity reads and lands only the intended batch, and that the batch-start check guards against missing inputs and an already-processing identifier. Fabric pipeline parameters and Copy activity dynamic content support this wiring. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-canvas-experience?utm_source=openai))
+
+Main success dependencies: batch-start check → every required Copy activity → record Landed → Dataflow Gen2 refresh → record Validated → quality check → read the matching control result → quality decision → publish reporting → record Published. Fabric canvas connectors distinguish On success from On failure, and the Dataflow activity selects an existing dataflow in Settings. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-canvas-experience?utm_source=openai))
+
+Quality decision: configure Lookup to return the control result for the matching batch and run. Confirm the returned row and field name before using an If Condition. Only the passing branch contains reporting; the other branch ends with Fail. A missing result must also fail closed. ([learn.microsoft.com](https://learn.microsoft.com/en-ca/fabric/data-factory/lookup-activity))
+
+Control states: Expected before work; Incomplete when required input is absent; Landed only after all required copies; Validated after successful transformation; Quality blocked when the quality gate rejects the batch; Published only after reporting succeeds; Failed for an operational failure; Recovered only after a later verified recovery. Pass the same batch_id and run_date into notebook activities through their Base parameters. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/notebook-activity?utm_source=openai))
+
+Final canvas inspection: no direct line from ingestion or dataflow to reporting; every failure route preserves its batch reference; failure-recording routes terminate in Fail rather than ending as a successful handled branch. Save the pipeline before running it. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-canvas-experience?utm_source=openai))
+
+Verified course plan date: 2026-10-22

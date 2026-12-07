@@ -1,0 +1,21 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 76: Rerun from a Safe Boundary
+Resource: Safe rerun decision worksheet
+Purpose: Record the evidence needed to choose a restart boundary without duplicating trusted retail rows.
+
+Pipeline: ______  Run ID: ______  Batch ID: ______  Reporting date: ______
+
+Landing: Expected files ______  Files found in the batch folder ______  Complete? ______  Existing partial files and copy behavior ______
+Control record: Recorded stage and status ______  Recorded counts ______  Processed or published marker ______  Does it agree with the destination? ______
+Transformation: Validated output for this batch ______  Rejected output ______  Quality-gate result ______  Previous partial writes ______
+Publishing: Gold output for this batch or reporting date ______  Reporting grain ______  Expected totals compared with recorded totals ______
+Proposed repeated write: Activity ______  Destination ______  Write behavior and scope ______  Could repeating it duplicate, replace unrelated data, or update the wrong key? ______
+
+Choose one boundary: Ingestion / Transformation / Publishing / Pause for more evidence.
+Reason based on existing writes: ______
+Prerequisites already trustworthy: ______
+What must be reconciled before any execution: ______
+What to verify in the new run and destination afterward: ______
+
+Fabric run details expose activity information and rerun choices; the Lakehouse explorer previews tables and landing files. Copy-to-lakehouse table actions include Append, Overwrite, and Upsert. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/monitoring-hub-pipeline-runs))
+
+Verified course plan date: 2026-10-22

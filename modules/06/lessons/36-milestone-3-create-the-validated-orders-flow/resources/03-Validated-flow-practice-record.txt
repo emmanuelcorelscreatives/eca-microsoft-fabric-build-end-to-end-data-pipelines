@@ -1,0 +1,11 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 36: Milestone 3: Create the Validated Orders Flow
+Resource: Validated-flow practice record
+Purpose: Guide the separate 60-minute exercise and capture evidence from the learner’s own refresh.
+
+15 minutes — Recreate raw_orders, orders_assessed, orders_valid, and orders_rejected from the sample. Confirm that only the two output queries have lakehouse table destinations.
+20 minutes — Edit one source value at a time. First replace a valid quantity with unreadable text; refresh and record its destination and rejection_reason. Restore it and refresh. Then empty a required identifier; refresh and record its destination and reason.
+25 minutes — In a fresh copy of the flow, select one already-landed retail extract. Record source identifier: ______; input rows: ______; accepted rows: ______; rejected rows: ______; two observed rejection reasons: ______ and ______. Check accepted + rejected = input: ______. Record the completed refresh observed in Recent runs: ______. Keep actual results rather than filling in the sample’s expected counts.
+
+Fabric references: dataflow source selection, referenced queries, lakehouse destination settings, and refresh history. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/get-data-dataflow-gen2?utm_source=openai))
+
+Verified course plan date: 2026-10-22

@@ -1,0 +1,7 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 34: Set Types and Normalize Values
+Resource: type_and_normalization_checklist
+Purpose: A compact check of the sample’s intended interpretations without concealing its failed conversion.
+
+Import the sample with semicolon as the field delimiter. Keep OrderID and StoreCode as Text. Trim Category and StoreCode, then uppercase both. For this sample’s declared category rule, replace the entire Category value APP with APPAREL. Convert OrderDate to Date using English (United Kingdom). Convert Quantity to Whole number; inspect and retain the conversion error on A103. Convert UnitPrice to Decimal number using French (France). Check that 22/10/2026 represents October 22, 2026, and 12,50 represents twelve and a half. Do not silently change, remove, or replace the A103 quantity.
+
+Verified course plan date: 2026-10-22

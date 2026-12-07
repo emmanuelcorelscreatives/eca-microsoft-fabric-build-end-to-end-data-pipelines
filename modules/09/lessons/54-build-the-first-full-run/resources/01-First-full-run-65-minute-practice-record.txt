@@ -1,0 +1,17 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 54: Build the First Full Run
+Resource: First full run: 65-minute practice record
+Purpose: Guide a separate hands-on run and capture inspectable evidence for one retail batch.
+
+0–10 minutes — Identify one unprocessed batch. Record its batch name, the three expected source filenames, the incoming folder, the bronze folder, the dataflow’s actual source and silver destinations, and the gold writer’s actual inputs and outputs.
+
+10–30 minutes — Create the pipeline. Configure one file-to-file Copy data activity, one Dataflow activity, and the activity that runs your existing gold writer. Connect landing → validation → reporting using On success. Connect each main activity to a distinct Fail activity using On failure. Record the three failure codes.
+
+30–40 minutes — Check that every destination is the next item’s source. Confirm the batch has not already been published and check the established write behavior. Save and start one manual run; record its run ID.
+
+40–60 minutes — Inspect the overall run and each activity outcome. Record observed status and relevant input/output details for landing, validation, and publication. Check the three landed files in the bronze folder and inspect the intended gold tables. Record any skipped activity and any failure-branch outcome. Do not fill in a result you have not observed.
+
+60–65 minutes — Write a four-sentence run review: batch and run ID; landing evidence; transformation evidence; reporting evidence or the stage where execution stopped. If the run failed, record the observed destination state before considering another run.
+
+Microsoft’s Fabric documentation describes the pipeline canvas and its success/failure dependencies, lakehouse file Copy activity settings, Dataflow and Notebook activities, manual runs, and run monitoring. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-canvas-experience))
+
+Verified course plan date: 2026-10-22

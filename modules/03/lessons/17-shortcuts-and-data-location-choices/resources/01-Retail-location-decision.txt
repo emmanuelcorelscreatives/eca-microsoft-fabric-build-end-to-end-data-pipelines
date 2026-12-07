@@ -1,0 +1,18 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 17: Shortcuts and Data Location Choices
+Resource: Retail location decision
+Purpose: Record the case-study choice and reuse the same questions for another source.
+
+Source: supplied synthetic retail order files
+Destination: planned bronze landing area in lakehouse Files
+Choice: copy the order files
+Ownership: source provider controls the originals; the project controls authorized landed copies and their retention.
+Freshness: a landed copy represents the received batch. Later source changes require another landing action.
+Source dependency: the source must be reachable at landing time; reading a successfully retained copy does not require reading the original source.
+Access: confirm authority to retain the files and control access to the landed copies.
+Separate case to assess: for an approved product table maintained in another lakehouse, consider a shortcut if reading the source in place is intended. Record the target owner, location, access, and continuing availability dependency before choosing it.
+
+Questions for another source: Who controls the original? Who controls any copy? When must updates become visible? When must the source be available? Who can grant and maintain access?
+
+Fabric product facts: A shortcut points to data without copying it, and source updates can be visible through the shortcut. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/onelake/create-lakehouse-onelake)) A lakehouse offers "New shortcut" from its "Files" menu. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-shortcuts?trk=article-ssr-frontend-pulse_little-text-block)) Copying is appropriate when data must be brought under local control; shortcuts avoid duplication for data already held elsewhere in Fabric. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-shortcuts?trk=article-ssr-frontend-pulse_little-text-block)) Moving, renaming, or deleting a shortcut target can break the shortcut. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts?utm_source=openai)) Creating and accessing a shortcut involves permissions at the shortcut location and its target or configured connection. ([learn.microsoft.com](https://learn.microsoft.com/fabric/onelake/onelake-shortcut-security))
+
+Verified course plan date: 2026-10-22

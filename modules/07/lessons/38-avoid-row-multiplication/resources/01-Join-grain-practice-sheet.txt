@@ -1,0 +1,30 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 38: Avoid Row Multiplication
+Resource: Join-grain practice sheet
+Purpose: Provide the exact practice rows and a reusable check for joins intended to remain at order grain.
+
+Enter two practice queries in a Dataflow Gen2 Power Query editor.
+
+Orders
+OrderID
+O-101
+O-102
+
+OrderLines
+OrderID | LineID
+O-101 | L-1
+O-101 | L-2
+O-102 | L-1
+
+Check 1 — Header key: Reference Orders. Group by OrderID; use Count rows as KeyCount. Expected from these entered rows: O-101 = 1; O-102 = 1. Investigate any key whose count exceeds 1.
+
+Check 2 — Detail key: Reference OrderLines. Group by OrderID and LineID; use Count rows as KeyCount. Expected: each pair has a count of 1. Repeated OrderID values with different LineID values are intentional detail rows.
+
+Unsafe comparison: Left-outer merge Orders with OrderLines on OrderID, then expand LineID. Expected from these entered rows: 3 output rows for 2 input headers. This is correct only if the intended output grain is order line.
+
+Safe order-grain route: Reference OrderLines and group by OrderID with Count rows named LineCount. Expected: O-101 = 2; O-102 = 1. Left-outer merge Orders with this grouped query on OrderID, then expand LineCount. Expected: 2 output rows, with each OrderID occurring once. Keep unmatched headers visible for investigation.
+
+Reusable check: Write down the intended output grain; count occurrences of keys that must be unique on each join side; compare input and expanded-output row counts; inspect repeated or missing keys; aggregate a legitimate one-to-many side before joining when the output must retain header grain.
+
+Microsoft documents the Power Query Group by and Count rows operations, query references, left-outer merges, and expansion of matched rows. Its duplicate-removal guidance does not guarantee which duplicate is retained, so removing duplicates is not a substitute for investigating conflicting header records. ([learn.microsoft.com](https://learn.microsoft.com/en-us/power-query/group-by?utm_source=openai))
+
+Verified course plan date: 2026-10-22

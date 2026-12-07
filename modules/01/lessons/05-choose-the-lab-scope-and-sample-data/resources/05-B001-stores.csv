@@ -1,0 +1,10 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 5: Choose the Lab Scope and Sample Data
+Resource: B001/stores.csv
+Purpose: Synthetic store reference list for the example order headers.
+
+store_id,store_name,region
+S01,Maple Street,North
+S02,River Road,South
+
+
+Verified course plan date: 2026-10-22

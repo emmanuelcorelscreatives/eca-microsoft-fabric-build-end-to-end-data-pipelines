@@ -1,0 +1,9 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 21: Source Metadata and Batch Folders
+Resource: landing_inventory.csv
+Purpose: One-row landing inventory example; retain the example row only when its file is visible at the stated path.
+
+source_name,extraction_date,batch_id,file_path,original_file_name
+retail_orders,2026-10-20,retail_orders_20261020_01,Files/landing/source=retail_orders/extract_date=2026-10-20/batch_id=retail_orders_20261020_01/orders_2026-10-20.csv,orders_2026-10-20.csv
+
+
+Verified course plan date: 2026-10-22

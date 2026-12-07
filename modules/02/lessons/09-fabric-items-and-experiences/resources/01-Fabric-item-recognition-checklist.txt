@@ -1,0 +1,7 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 9: Fabric Items and Experiences
+Resource: Fabric item recognition checklist
+Purpose: A quick reference for identifying distinct workspace items without creating them.
+
+In an authorized Fabric workspace, check an item's displayed type as well as its name. Lakehouse: look for files and tables. Warehouse: look for structured, SQL-first table work. Notebook: look for saved code cells. Dataflow Gen2: look for Power Query preparation steps. Data pipeline: look for a workflow of activities. Semantic model: look for reporting tables, relationships, and measures. Report: look for pages and visuals. If an item isn't present in the workspace list, browse its choice under "New item" without creating it. References: ([learn.microsoft.com](https://learn.microsoft.com/fabric/fundamentals/workspaces?utm_source=openai)).
+
+Verified course plan date: 2026-10-22

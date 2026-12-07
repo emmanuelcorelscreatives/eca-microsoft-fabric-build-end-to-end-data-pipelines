@@ -1,0 +1,3 @@
+order_id,order_line_id,order_date,product_id,store_id,quantity,unit_price
+O-1001,1,2026-10-20,P-101,S-01,2,12.50
+O-1002,1,2026-10-20,P-102,S-01,1,8.00

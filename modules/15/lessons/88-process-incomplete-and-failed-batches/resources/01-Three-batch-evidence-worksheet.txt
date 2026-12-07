@@ -1,0 +1,15 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 88: Process Incomplete and Failed Batches
+Resource: Three-batch evidence worksheet
+Purpose: Record what each controlled test actually produced without treating a pipeline status as proof of publication.
+
+Use a fresh batch identifier for each test and retain the successful reference batch unchanged.
+
+Missing contribution — batch: ______; expected source: ______; due time: ______; landed sources: ______; incomplete-view status: ______; pipeline run ID: ______; gold check and result: ______.
+
+Malformed record — batch: ______; changed source row reference: ______; rejection reason: ______; quality rule: ______; permitted failure count: 0; observed failure count: ______; quality status: ______; pipeline run ID: ______; gold check and result: ______.
+
+Controlled activity failure — batch: ______; evidence that input and quality checks passed: ______; failed activity: ______; recorded error code and message: ______; pipeline run ID: ______; gold check and result: ______.
+
+For every batch, record the exact query or filter used for the gold check. Leave an outcome blank until the corresponding Fabric run or query supplies evidence.
+
+Verified course plan date: 2026-10-22

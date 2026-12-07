@@ -1,0 +1,25 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 74: Retry and Timeout Choices
+Resource: retry-policy.txt
+Purpose: A reusable record of the example activity’s retry decision and its repeat-write limits. Fabric’s activity controls and lakehouse table actions are documented by Microsoft. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/activity-retries))
+
+Activity: Copy_orders_batch
+Destination: Lakehouse table orders_stage_20261021
+Destination scope: One batch only
+Table action: Overwrite
+Timeout: 0.00:15:00
+Enable retries: Yes
+Retry: 2 additional attempts
+Retry interval type: Fixed
+Retry interval (sec): 60
+Retry conditions (preview): Error code | Contains | 429
+Condition check: Use this condition only when the activity's actual recorded error code matches.
+
+Limits:
+- Retry a temporary failure that another attempt could resolve.
+- Do not automatically retry a persistent schema or access defect.
+- Do not enable retries for an append destination until repeat writes are safe from duplicates.
+- Do not point this batch-only Overwrite choice at a table shared by other batches.
+- After a timeout or other uncertain write, inspect the destination and copy counts; retry success alone does not establish completeness.
+- Revisit the timeout and interval when normal activity duration or the reporting window changes.
+
+Verified course plan date: 2026-10-22

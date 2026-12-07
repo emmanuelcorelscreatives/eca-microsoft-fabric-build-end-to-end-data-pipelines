@@ -1,0 +1,56 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 30: Test an Alternate Source Route
+Resource: alternate-source-landing-evidence.txt
+Purpose: Record observed landing evidence for the demonstration and the separate 55-minute practice.
+
+ALT-SOURCE LANDING COMPARISON
+Expected sample: orders.csv has one header and four data records. Record observed results only after inspecting the run and destination file.
+
+Earlier run
+Source folder:
+Destination folder:
+Batch ID:
+Pipeline run ID:
+Run status:
+Files read:
+Files written:
+Observed landed data-record count, excluding header:
+
+Alternate supplied-extract run
+Source folder: Files/source_extract/orders/2026-10-20/ALT-20261020-01
+Source file: orders.csv
+Destination folder: Files/bronze/orders/alt_extract/2026-10-20/ALT-20261020-01
+Batch ID: ALT-20261020-01
+Pipeline run ID:
+Run status:
+Files read:
+Files written:
+Expected landed data-record count: 4
+Observed landed data-record count, excluding header:
+If failed, activity error and last confirmed location:
+
+Comparison
+Same Copy activity and connections used for both runs? 
+Parameter values that differed:
+Source path confirmed? 
+Complete destination batch path confirmed? 
+Expected and observed alternate counts agree? 
+What evidence supports the conclusion? 
+
+SEPARATE PRACTICE — 55 MINUTES
+10 minutes: Prepare another source batch folder, choose a fresh batch ID, and place a copy of orders.csv there.
+15 minutes: Review sourceFolder, destination, runDate, and batchId; run the same pipeline without changing its connections.
+15 minutes: Record the actual activity status, run ID, file metrics, destination path, and landed-file record count.
+15 minutes: Compare this run with the earlier two. Record any error or mismatch without replacing an observed value with an expected one.
+
+Practice source folder:
+Practice destination folder:
+Practice batch ID:
+Practice pipeline run ID:
+Practice run status:
+Practice files read:
+Practice files written:
+Practice observed landed data-record count:
+Practice error or discrepancy:
+
+
+Verified course plan date: 2026-10-22

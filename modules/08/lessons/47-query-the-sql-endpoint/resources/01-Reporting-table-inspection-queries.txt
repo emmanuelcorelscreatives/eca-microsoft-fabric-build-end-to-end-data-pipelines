@@ -1,0 +1,37 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 47: Query the SQL Endpoint
+Resource: Reporting-table inspection queries
+Purpose: Reusable read-only checks for the example gold tables; replace example identifiers and grain columns with those in your lakehouse.
+
+Use the SQL analytics endpoint associated with your lakehouse. Confirm table and column names in Explorer before running these queries. The daily-sales examples assume one row per reporting_date and columns named reporting_date and refresh_date.
+
+Sample recent rows:
+SELECT TOP (10) *
+FROM dbo.gold_daily_sales
+ORDER BY reporting_date DESC;
+
+Count the three tables:
+SELECT 'gold_daily_sales' AS table_name, COUNT(*) AS row_count FROM dbo.gold_daily_sales
+UNION ALL
+SELECT 'gold_product_performance', COUNT(*) FROM dbo.gold_product_performance
+UNION ALL
+SELECT 'gold_store_performance', COUNT(*) FROM dbo.gold_store_performance;
+
+Find repeated daily-sales grain keys:
+SELECT reporting_date, COUNT(*) AS rows_per_date
+FROM dbo.gold_daily_sales
+GROUP BY reporting_date
+HAVING COUNT(*) > 1;
+
+Count missing daily-sales keys:
+SELECT COUNT(*) AS missing_dates
+FROM dbo.gold_daily_sales
+WHERE reporting_date IS NULL;
+
+Read stored reporting and refresh markers:
+SELECT MAX(reporting_date) AS latest_reporting_date,
+       MAX(refresh_date) AS latest_refresh_date
+FROM dbo.gold_daily_sales;
+
+Interpretation: The endpoint provides read-only queries over lakehouse Delta tables; it does not write rows to them. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint?trk=article-ssr-frontend-pulse_little-text-block)) A file in the lakehouse Files area is not automatically exposed as a SQL table; supported tables must be in the Tables area. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint?trk=article-ssr-frontend-pulse_little-text-block)) Table discovery and schema updates are synchronized in the background. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/sql-analytics-endpoint-metadata-sync)) The endpoint Explorer has a Refresh control for an on-demand metadata sync. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-engineering/sql-analytics-endpoint-metadata-sync)) The Fabric query editor runs SQL queries and displays their results. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse))
+
+Verified course plan date: 2026-10-22

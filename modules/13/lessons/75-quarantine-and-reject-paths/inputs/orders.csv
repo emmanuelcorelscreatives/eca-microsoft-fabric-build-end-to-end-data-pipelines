@@ -1,0 +1,3 @@
+order_id,order_date,store_id,product_id,quantity,unit_price
+DEMO-1001,2026-10-21,STORE-01,PRODUCT-01,2,12.50
+DEMO-1002,2026-10-21,STORE-02,PRODUCT-02,1,8.00

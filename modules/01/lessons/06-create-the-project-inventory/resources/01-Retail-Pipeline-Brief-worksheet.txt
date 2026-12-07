@@ -1,0 +1,56 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 6: Create the Project Inventory
+Resource: Retail Pipeline Brief worksheet
+Purpose: A reusable one-page planning inventory to complete before creating Fabric items.
+
+RETAIL PIPELINE BRIEF
+Purpose: Synthetic retail files to validated orders, reporting tables, and incomplete-processing evidence.
+Scope and authorized lab route: ____________________
+
+WORKSPACE
+Planned or approved workspace name: ____________________
+Purpose: ____________________  Named owner: ____________________
+Approved trial or capacity route: ____________________
+Separate reporting workspace needed? ____________________  Approval owner: ____________________
+
+SOURCES — repeat for each expected file
+Filename: ____________________  Normal or defect test: ____________________
+Starts at: ____________________  Expected batch: ____________________
+Planned landing item and folder: ____________________
+Person or team who can resupply it: ____________________
+Known deliberate defects, if any: ____________________
+
+PLANNED ITEMS — repeat for each item
+Item name and type: ____________________  Workspace: ____________________
+Input: ____________________  Output or destination: ____________________
+Named owner: ____________________
+
+PLANNED OUTPUTS
+Validated rows: ____________________  Rejected rows: ____________________
+Reporting tables and intended consumer: ____________________
+Run-status, quality, and incomplete-batch outputs and intended operator: ____________________
+
+RUN AND OPERATIONS PLAN
+Manual tests planned: ____________________
+Proposed recurring frequency, time, time zone, start and end dates: ____________________
+Expected file-arrival window and source owner: ____________________
+Signals to inspect: batch identifier; expected-source arrivals; run status and duration; valid and rejected counts; quality result; reporting refreshed or held back.
+Runtime target, explicitly marked as an estimate: ____________________
+Observed runtime after testing: ____________________
+
+COST AND TEARDOWN
+Capacity or trial owner: ____________________  Approved spending limit or decision pending: ____________________
+Who reviews actual usage and when: ____________________
+Schedule to stop or remove, if enabled: ____________________
+Outputs to retain and approval owner: ____________________
+Lab items and workspace to remove, with administrator approval: ____________________
+Trial or paid-capacity action and responsible owner: ____________________
+Open decisions and person responsible for each: ____________________
+
+REVIEW
+Can you trace every expected source to a landing destination? ____
+Are the planned items distinct from their folders and tables? ____
+Are reporting and operational outputs named? ____
+Is a contact named for sources, the build, reporting, and capacity? ____
+Are the proposed schedule, runtime assumption, cost decision, and teardown actions recorded? ____
+
+Verified course plan date: 2026-10-22

@@ -1,0 +1,10 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 24: Milestone 2: Land the Retail Files
+Resource: orders_2026-10-21_batch-003.csv
+Purpose: Save the following plain-text content locally with the exact .csv filename for the third practice batch.
+
+order_id,line_id,order_date,store_id,product_id,quantity,unit_price
+O1006,L006,2026-10-21,S02,P03,4,5.25
+O1007,L007,2026-10-21,S01,P01,1,12.50
+
+
+Verified course plan date: 2026-10-22

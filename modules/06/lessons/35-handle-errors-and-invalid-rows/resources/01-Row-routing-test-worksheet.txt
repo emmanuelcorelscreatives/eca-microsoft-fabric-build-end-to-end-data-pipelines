@@ -1,0 +1,18 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 35: Handle Errors and Invalid Rows
+Resource: Row-routing test worksheet
+Purpose: Help students test whether each illustrative input is routed with a useful reason.
+
+Use a prepared orders query with typed Quantity and OrderDate columns. Before conversion, preserve the source text as QuantityRaw and OrderDateRaw; keep available order, batch, and source identifiers.
+
+Create RejectReason with this Power Query custom-column formula:
+let q = try [Quantity], d = try [OrderDate] in if q[HasError] then "Quantity: " & q[Error][Message] else if d[HasError] then "OrderDate: " & d[Error][Message] else if q[Value] = null then "Quantity is missing" else if d[Value] = null then "OrderDate is missing" else null
+
+Expected routing for test inputs, not observed run results:
+• Quantity 2 and a valid order date: RejectReason is null; retain in Orders_Valid.
+• Quantity text that fails conversion: RejectReason begins with Quantity:; retain in Orders_Rejected.
+• Valid quantity and missing date: RejectReason is OrderDate is missing; retain in Orders_Rejected.
+• Both quantity and date malformed: the quantity reason wins because it is checked first.
+
+Check each sample identifier against both branches. Orders_Valid keeps only null RejectReason; Orders_Rejected keeps only non-null RejectReason. In the rejected branch, keep the reason and raw source values rather than the typed columns containing errors.
+
+Verified course plan date: 2026-10-22

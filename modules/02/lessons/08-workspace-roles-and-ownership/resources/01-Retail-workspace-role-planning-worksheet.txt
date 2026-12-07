@@ -1,0 +1,20 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 8: Workspace Roles and Ownership
+Resource: Retail workspace role-planning worksheet
+Purpose: Record a proposed workspace role for each project responsibility before access is granted.
+
+Workspace: ____________________
+Accountable workspace owner: ____________________
+Access approver: ____________________
+
+For each person or existing group, record: name or group; task; must create pipeline?; must edit pipeline?; must execute or cancel runs?; must inspect runs?; must add workspace participants?; must share an item?; proposed workspace role; approver; review date.
+
+Suggested starting mappings to assess against actual duties:
+- Workspace owner who administers membership: Admin.
+- Project lead who must add Members, Contributors, or Viewers: Member.
+- Engineer who creates, edits, and runs pipelines: Contributor.
+- Operator who must rerun pipelines: Contributor or another execution-capable workspace role justified by additional duties.
+- Operator who only reads pipeline content and execution output: Viewer.
+
+Check before approval: Does a group already grant access? Could membership in another group grant a higher role? Is workspace-wide access appropriate for the task? Who will revisit the assignment when duties change? Workspace roles and group precedence are described in Microsoft’s role matrix. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces?utm_source=openai))
+
+Verified course plan date: 2026-10-22

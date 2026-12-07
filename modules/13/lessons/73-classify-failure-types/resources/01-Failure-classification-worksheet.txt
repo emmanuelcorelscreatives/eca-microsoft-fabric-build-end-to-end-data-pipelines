@@ -1,0 +1,17 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 73: Classify Failure Types
+Resource: Failure classification worksheet
+Purpose: Record an evidence-based category for an investigated retail batch.
+
+Batch identifier: ______  Pipeline run ID: ______  Run time: ______
+First failed activity and type: ______  Observed error, in your own words: ______
+Choose the category that best fits the evidence:
+• Source — the expected input cannot be obtained. Check the source location and whether the file or service is available.
+• Schema — the arriving structure conflicts with expected fields, file format, or mapping. Check the header, format settings, and mappings. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/copy-data-activity?utm_source=openai))
+• Authentication or access — the connection or execution identity is denied at a named boundary. Record which boundary; do not record credentials. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/data-source-management?WT.mc_id=DP-MVP-5004032&utm_source=openai))
+• Transformation — data was read, but processing a query, conversion, or calculation failed. Record the affected step and available error detail. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-monitor?utm_source=openai))
+• Capacity — a capacity-limit error or matching throttling or rejection evidence accompanies the run. Duration alone is insufficient. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/enterprise/capacity-planning-troubleshoot-errors?utm_source=openai))
+• Destination — processing reached an output write that failed. Record the target and the write activity’s error and statistics. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-monitor?utm_source=openai))
+Likely category: ______  Evidence supporting it: ______  Alternative explanation still to check: ______
+One confirming check and its owner: ______  Reporting status for this batch: ______
+
+Verified course plan date: 2026-10-22

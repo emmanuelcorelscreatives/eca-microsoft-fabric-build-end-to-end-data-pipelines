@@ -1,0 +1,78 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 71: Operational Dashboard
+Resource: Run-status view query
+Purpose: Adapt existing operational table and column names, inspect the query results, then save the SELECT as dbo.run_status.
+
+Expected input columns: dbo.expected_batches(batch_id, expected_by_utc); dbo.pipeline_runs(batch_id, run_id, started_at_utc, run_status, failure_reason); dbo.quality_results(batch_id, run_id, status), with one row per recorded check and status Passed or Failed; dbo.publications(batch_id, run_id, published_at_utc), written only after that run publishes the batch’s gold output. expected_batches has one row per batch. All compared timestamps are UTC. Adapt names and status values to your existing records before running.
+
+Important: the legacy example below labels a published attempt Ready with any recorded passing check. It cannot verify that all required checks ran. For a dashboard that makes that claim, use the lesson companion with a predeclared check contract and per-attempt check IDs; do not use this example as a release gate.
+
+WITH latest_run AS (
+    SELECT batch_id, run_id, started_at_utc, run_status, failure_reason,
+           ROW_NUMBER() OVER (
+               PARTITION BY batch_id
+               ORDER BY started_at_utc DESC, run_id DESC
+           ) AS rn
+    FROM dbo.pipeline_runs
+),
+check_summary AS (
+    SELECT batch_id, run_id,
+           COUNT(*) AS recorded_checks,
+           SUM(CASE WHEN status = 'Passed' THEN 1 ELSE 0 END) AS passed_checks,
+           SUM(CASE WHEN status = 'Failed' THEN 1 ELSE 0 END) AS failed_checks
+    FROM dbo.quality_results
+    GROUP BY batch_id, run_id
+),
+published AS (
+    SELECT batch_id, run_id,
+           MAX(published_at_utc) AS published_at_utc
+    FROM dbo.publications
+    GROUP BY batch_id, run_id
+)
+SELECT e.batch_id,
+       r.run_id,
+       CASE
+           WHEN r.run_id IS NULL AND e.expected_by_utc < SYSUTCDATETIME() THEN 'Missing'
+           WHEN r.run_id IS NULL THEN 'Pending'
+           WHEN r.run_status = 'Failed' THEN 'Failed'
+           WHEN q.failed_checks > 0 THEN 'Quality blocked'
+           WHEN r.run_status = 'Succeeded' AND p.published_at_utc IS NULL THEN 'Incomplete'
+           WHEN r.run_status = 'Succeeded' AND p.published_at_utc IS NOT NULL
+                AND q.recorded_checks > 0 THEN 'Ready'
+           ELSE 'In progress'
+       END AS status,
+       CASE
+           WHEN p.published_at_utc IS NULL AND e.expected_by_utc < SYSUTCDATETIME() THEN 'Stale'
+           WHEN p.published_at_utc IS NULL THEN 'Pending'
+           WHEN p.published_at_utc > e.expected_by_utc THEN 'Late'
+           ELSE 'On time'
+       END AS freshness,
+       CAST(100.0 * q.passed_checks / NULLIF(q.recorded_checks, 0)
+            AS decimal(5,1)) AS quality_score,
+       CASE
+           WHEN r.run_status = 'Failed' THEN COALESCE(r.failure_reason, 'Run failed; inspect run details')
+           WHEN q.failed_checks > 0 THEN 'Quality checks failed'
+           WHEN r.run_status = 'Succeeded' AND p.published_at_utc IS NULL THEN 'No gold publication recorded'
+           WHEN r.run_status = 'Succeeded' AND q.recorded_checks IS NULL THEN 'No quality checks recorded'
+           WHEN r.run_id IS NULL AND e.expected_by_utc < SYSUTCDATETIME() THEN 'No run recorded by deadline'
+           ELSE NULL
+       END AS failure_reason,
+       e.expected_by_utc,
+       p.published_at_utc
+FROM dbo.expected_batches AS e
+LEFT JOIN latest_run AS r
+       ON r.batch_id = e.batch_id AND r.rn = 1
+LEFT JOIN check_summary AS q
+       ON q.batch_id = r.batch_id AND q.run_id = r.run_id
+LEFT JOIN published AS p
+       ON p.batch_id = r.batch_id AND p.run_id = r.run_id;
+
+After inspecting the results, select the complete SELECT statement, choose Save as view, and save it as dbo.run_status. To scan it again:
+
+SELECT batch_id, run_id, status, freshness, quality_score,
+       failure_reason, expected_by_utc, published_at_utc
+FROM dbo.run_status
+ORDER BY expected_by_utc DESC;
+
+The latest-attempt rule deliberately ties quality and publication evidence to the same run ID. A view reads the underlying records when queried; it does not itself execute a pipeline or publish gold data. Microsoft documents the SQL editor’s Run, Results, and Save as view actions. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-warehouse/sql-query-editor?utm_source=openai))
+
+Verified course plan date: 2026-10-22

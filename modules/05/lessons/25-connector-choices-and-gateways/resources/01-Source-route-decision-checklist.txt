@@ -1,0 +1,19 @@
+Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 25: Connector Choices and Gateways
+Resource: Source-route decision checklist
+Purpose: Choose a usable source for a retail batch without confusing the file’s origin with the location a pipeline will read.
+
+For each candidate, record: (1) where the batch is now; (2) the Fabric connector; (3) whether that connector supports a pipeline copy source; (4) the network or gateway route; (5) the approved authentication dependency; and (6) whether the route is available for this lab.
+
+Already-landed retail file: Lakehouse under Files. The Lakehouse connector supports pipeline copy as a source. Choose this route when the expected batch is present in your authorized lakehouse. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/connector-lakehouse-overview?utm_source=openai))
+
+Company-network folder: Folder connector. Its pipeline copy route uses an on-premises data gateway and Windows authentication. Record the folder’s actual location and who provides gateway access; do not treat a browser upload as a persistent folder connection. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/connector-folder-overview?utm_source=openai))
+
+SQL Server table: SQL Server database connector. Record the real server, database, intended table or query, approved authentication, and an available network route. Gateway choices include none, on-premises, and virtual network; select according to the source environment. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/connector-sql-server-database-overview?utm_source=openai))
+
+Azure storage extracts: Azure Blob Storage connector. It supports pipeline copy and lists no-gateway and gateway routes, as well as several authentication methods. Record the actual storage location and network restrictions before choosing it. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/connector-azure-blob-storage-overview?utm_source=openai))
+
+Amazon storage extracts: Amazon S3 connector. It supports pipeline copy; its listed authentication method is Access Key. Treat it as available only when an authorized bucket location and access route have been supplied. ([learn.microsoft.com](https://learn.microsoft.com/en-us/fabric/data-factory/connector-amazon-s3-overview?utm_source=openai))
+
+Decision for the course’s landed batches: use the existing lakehouse copy as the lab source. Keep any earlier file origin in the inventory as context; it is not automatically the location the pipeline reads.
+
+Verified course plan date: 2026-10-22

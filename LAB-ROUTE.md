@@ -28,7 +28,9 @@ trigger, connector or write activity. Offline checks need no Fabric credentials.
    The raw CSVs are not ready-made copies of this table. The
    [lesson 48 continuation](modules/08/lessons/48-milestone-4-publish-the-reporting-layer/practice/README.md)
    explains the schema variant and gives a B001 reference total of 45.50 for
-   three included lines, assuming the worked inclusion policy. Use the same
+   three included lines, assuming the worked inclusion policy. The
+   [offline source-to-report exercise](modules/08/lessons/48-milestone-4-publish-the-reporting-layer/practice/source-to-report/README.md)
+   makes that mapping runnable and checks full report grains, not just totals. Use the same
    status filter when checking all three gold grains. The full-table writer
    requires a complete intended snapshot; do not feed only the newest batch
    into a whole-table overwrite you expect to preserve history.

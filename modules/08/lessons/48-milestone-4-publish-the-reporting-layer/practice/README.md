@@ -58,3 +58,14 @@ In the dictionary identify actual table, grain/key, successful UTC build date,
 source, exact status/inclusion rule and exceptions. Uploading that CSV under
 Files does not create a reporting table. Retain unknown refresh dates as pending
 rather than inserting a demonstration date to satisfy the form.
+
+## Run the source-to-report reference locally
+
+The [runnable source-to-report exercise](source-to-report/README.md) now reads
+the actual lesson 5 inputs, makes the header/detail mapping explicit, checks
+physical occurrence routing and evaluates the lesson 44 aggregation SELECTs.
+Its deterministic tests distinguish B001 reporting, B002 quality blocking and
+B003 missing files. The [read-only grain comparison](compare-report-grains.sql)
+adds full row-signature/multiplicity checks: offsetting product errors can pass
+the earlier grand-total comparison. This remains local SQLite/reference evidence,
+not a new Fabric run, refresh or publication receipt.

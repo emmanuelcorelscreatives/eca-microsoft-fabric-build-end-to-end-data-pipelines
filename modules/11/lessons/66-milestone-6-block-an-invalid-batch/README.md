@@ -12,6 +12,10 @@ Run a deliberately defective batch, record its quality failure, and prevent its 
 - [CheckQuality notebook cells](resources/02-CheckQuality-notebook-cells.txt) — Write the batch-specific quality record and return a fail-closed publication decision.
 - [Gold baseline and milestone practice](resources/03-Gold-baseline-and-milestone-practice.txt) — Capture evidence that the bad batch remains identifiable without changing trusted reporting.
 
+## Read before wiring the gate
+
+- [Delivered gate contract clarification](resources/04-Delivered-gate-contract-clarification.md) — Use the isolated table and positive PASS expression with its matching branches as one contract; expected fixture results are not measured runs.
+
 ## Import-ready fixture
 
 - [orders.csv](inputs/orders.csv) — Upload to the incoming path in the original handout. OL6602 must remain negative; expect one issue and a blocked path, not a recorded Fabric run.

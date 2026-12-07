@@ -1,6 +1,6 @@
 Microsoft Fabric: Build End-to-End Data Pipelines — Lesson 22: Schema Drift and Late Files
 Resource: Landing inspection example
-Purpose: Five small synthetic CSV files, an arrival plan, and a reusable landing-inventory pattern for the demonstrated inspection.
+Purpose: Six small synthetic CSV files across five batches, an arrival plan, and a reusable landing-inventory pattern for the demonstrated inspection.
 
 Create the following example files with the stated contents and place them in the indicated lakehouse Files folders if following the demonstration. Each CSV has one header line and one data line.
 
